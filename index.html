@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSF Consult | Your Business, Rebuilt to Grow | GTA Trades and Clinics</title>
+<meta name="description" content="DSF Consult rebuilds the whole system for Toronto and GTA trades and clinics: website, lead inbox, AI receptionist, CRM, booking, invoicing and reviews, run for you every month so you save time and grow revenue.">
+<meta name="theme-color" content="#0A1322">
+<link rel="canonical" href="https://growth.dsfconsult.co/">
+<!-- DEPLOY STEP: patch og:url, og:image and canonical with the live absolute URL -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="DSF Consult | Your business, rebuilt to grow">
+<meta property="og:description" content="One system for GTA trades and clinics, from first call to paid invoice. Built and run by DSF Consult.">
+<meta property="og:url" content="https://growth.dsfconsult.co/">
+<meta property="og:image" content="https://growth.dsfconsult.co/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2315325C'/%3E%3Ctext x='9' y='45' font-family='Arial Black,Arial' font-weight='900' font-size='34' fill='%23EEF0F3'%3ED%3C/text%3E%3Crect x='40' y='35' width='10' height='10' fill='%23E8A43A'/%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"DSF Consult","slogan":"Your business, rebuilt to grow.","description":"Growth partner that rebuilds and runs the whole business system for home-service trades and clinics in the Greater Toronto Area: website, lead inbox, AI receptionist, CRM, booking, invoicing and reviews.","areaServed":{"@type":"Place","name":"Greater Toronto Area, Ontario, Canada"},"address":{"@type":"PostalAddress","streetAddress":"Suite 230B, 55 Nugget Ave","addressLocality":"Scarborough","addressRegion":"ON","addressCountry":"CA"},"telephone":"+1-709-341-7322","email":"Support@canadianaiworkforce.com","url":"https://growth.dsfconsult.co/","priceRange":"$$","makesOffer":[{"@type":"Offer","name":"Leak Audit","priceCurrency":"CAD","price":"750"},{"@type":"Offer","name":"DSF Business OS setup","priceCurrency":"CAD","price":"12500"},{"@type":"Offer","name":"DSF Business OS monthly partnership","priceCurrency":"CAD","price":"2500"}]}
+</script>
+<style>
+/* VOICE premium tech, calm and exact. IDEA capture: scattered gold sparks gather into one square.
+   PICTURE scroll-scrubbed hero film + Three.js gold field that gathers into the square by the CTA.
+   COLOUR the logo's own world: ink blue-black, white, brass gold in rare doses.
+   TYPE Michroma display (echoes the wordmark), Instrument Sans body, JetBrains Mono labels. */
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(assets/fonts/archivo-wdth.woff2) format("woff2-variations"),url(assets/fonts/archivo-wdth.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:400;src:url(assets/fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:500;src:url(assets/fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:600;src:url(assets/fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:400;src:url(assets/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:500;src:url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+:root{
+  --canvas:#0A1322;--panel:#101C31;--panel-2:#14223A;--accent:#E8A43A;--accent-hover:#F3B95E;
+  --accent-muted:rgba(232,164,58,.32);--text-secondary:#A7B2C4;--text-primary:#EEF0F3;
+  --line:rgba(94,115,147,.32);--line-strong:#5E7393;
+  --ease:cubic-bezier(.22,.8,.24,1);--ease-soft:cubic-bezier(.45,.05,.25,1);
+  --tshadow:0 1px 2px rgba(4,9,18,.95),0 3px 12px rgba(4,9,18,.78),0 10px 44px rgba(4,9,18,.8);
+  --fd:"Archivo",ui-sans-serif,system-ui,sans-serif;--fb:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:hidden;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:80px;background:var(--canvas)}
+body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--canvas);color:var(--text-primary);font:17px/1.6 var(--fb);-webkit-font-smoothing:antialiased;opacity:0;animation:pagein .9s var(--ease) .05s forwards}
+@keyframes pagein{to{opacity:1}}
+h1,h2,h3{font-family:var(--fd);font-weight:700;font-stretch:92%;letter-spacing:-.01em;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,46px)}
+h3{font-size:clamp(18px,1.6vw,22px);letter-spacing:0}
+p{margin:0}
+a{color:inherit}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-60px;z-index:100;background:var(--accent);color:#1A1206;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;transition:top .3s var(--ease)}
+.skip:focus{top:16px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.kicker{font-family:var(--fm);font-size:13px;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.kicker::before{content:"";width:8px;height:8px;background:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 16px/1 var(--fb);padding:16px 26px;border-radius:999px;border:1px solid transparent;text-decoration:none;cursor:pointer;transition:background-color .35s var(--ease),color .35s var(--ease),transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
+.btn-gold{background:var(--accent);color:#1A1206;box-shadow:0 0 0 0 rgba(232,164,58,0)}
+.btn-gold:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 10px 40px -10px rgba(232,164,58,.6)}
+.btn-ghost{border-color:var(--line-strong);color:var(--text-primary);background:rgba(16,28,49,.4)}
+.btn-ghost:hover{border-color:var(--text-primary);transform:translateY(-2px)}
+@media (pointer:coarse){.btn{min-height:48px}}
+.wrap{width:min(1180px,100% - 2*max(5vw,20px));margin-inline:auto}
+section.band-sec{position:relative;z-index:2;padding:clamp(80px,12vw,160px) 0}
+/* reveal system */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.in .rv,.rv.in{opacity:1;transform:none}
+.in .rv:nth-child(2){transition-delay:.08s}.in .rv:nth-child(3){transition-delay:.16s}.in .rv:nth-child(4){transition-delay:.24s}
+.done .rv,.done .rv:nth-child(2),.done .rv:nth-child(3),.done .rv:nth-child(4){transition-delay:0s!important}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transition-delay:0s!important}body{opacity:1}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Three.js environment layer -->
+<style>
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 120% 80% at 50% 40%,transparent 40%,rgba(5,6,9,.7) 100%)}
+.grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 70s steps(10) infinite -3s}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
+</style>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- NAV -->
+<style>
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(4vw,18px);transition:background-color .5s var(--ease),backdrop-filter .5s var(--ease),border-color .5s var(--ease);border-bottom:1px solid transparent}
+nav.top.solid{background:rgba(8,9,13,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.logo{display:flex;align-items:center;text-decoration:none;gap:0;color:var(--text-primary)}
+.logo .dsf{font:800 26px/1 var(--fd);font-stretch:92%;letter-spacing:-.01em}
+.logo .dot{width:7px;height:7px;background:var(--accent);margin:0 12px 0 3px;align-self:flex-end;transform:translateY(-3px)}
+.logo .bar{width:1px;height:26px;background:rgba(167,178,196,.45);margin-right:12px}
+.logo .consult{font:500 12px/1 var(--fb);letter-spacing:.42em}
+.foot .logo .dsf{font-size:44px}.foot .logo .dot{width:11px;height:11px;margin:0 16px 0 4px;transform:translateY(-5px)}.foot .logo .bar{height:42px;margin-right:16px}.foot .logo .consult{font-size:16px}
+.foot .tagl{margin-top:14px;color:var(--text-secondary);font-size:15px}
+.links{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);font-size:15px}
+.links a:not(.btn){text-decoration:none;color:var(--text-secondary);transition:color .3s var(--ease)}
+.links a:not(.btn):hover{color:var(--text-primary)}
+.links .btn{padding:11px 18px;font-size:14px}
+@media (max-width:860px){.links a:not(.btn){display:none}}
+</style>
+<nav class="top" id="nav" aria-label="Main">
+  <a class="brand logo" href="#top" aria-label="DSF Consult home"><span class="dsf">DSF</span><i class="dot" aria-hidden="true"></i><i class="bar" aria-hidden="true"></i><span class="consult">CONSULT</span></a>
+  <div class="links">
+    <a href="#leaks">The leaks</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#system">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-gold" href="#check">Free Leak Check</a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<!-- HERO -->
+<style>
+.hero{position:relative;z-index:2;height:420vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#070E1A}
+.poster,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center}
+.stage video{opacity:0;transition:opacity 1s var(--ease);will-change:transform;transform:translateZ(0)}
+.stage.video-ready video{opacity:1}
+.stage.video-failed video{display:none}
+.scrim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 120% 90% at 50% 45%,rgba(6,7,11,0) 35%,rgba(6,7,11,.62) 100%)}
+.fade-out{position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(to bottom,transparent,var(--canvas));pointer-events:none}
+.hb{position:absolute;z-index:3;text-shadow:var(--tshadow);opacity:0;pointer-events:none;max-width:min(560px,40vw)}
+.hb.live{pointer-events:auto}
+.hb::before{content:"";position:absolute;inset:-30% -24%;z-index:-1;pointer-events:none;opacity:calc(.25 + .75*var(--k,1));background:radial-gradient(ellipse 70% 62% at 50% 50%,rgba(5,6,10,var(--sa,.66)) 0%,rgba(5,6,10,calc(var(--sa,.66)*.66)) 46%,rgba(5,6,10,0) 76%)}
+.hb .line{font-family:var(--fd);font-size:clamp(26px,3.2vw,48px);line-height:1.16}
+.hb .tag{font-family:var(--fm);font-size:13px;color:var(--accent);margin-bottom:18px;display:block}
+.b1{left:6vw;top:32%}.b2{right:6vw;top:40%;text-align:right}.b3{left:6vw;top:36%;--sa:.7}
+.b4{left:6vw;top:50%;transform:translateY(-50%);max-width:min(520px,34vw);--sa:.72}
+.b4::before{inset:-30% -20%}
+.b4 .line{font-size:clamp(32px,3.6vw,58px)}
+.b4 .sub{font-size:clamp(16px,1.2vw,19px);color:var(--text-primary);max-width:40ch;margin:20px 0 0;opacity:var(--ks,1);transform:translateY(calc((1 - var(--ks,1))*12px))}
+.b4 .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;opacity:var(--kb,1);transform:translateY(calc((1 - var(--kb,1))*14px))}
+.b4 .btn{text-shadow:none}
+.w{display:inline-block;white-space:nowrap}
+.c{display:inline-block}
+/* drift-down */
+[data-fx=drift] .w{--kc:clamp(0,(var(--k,0) - var(--th,0))*2.8,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*-26px))}
+/* scatter */
+[data-fx=scatter] .c{--kc:clamp(0,(var(--k,0) - var(--th,0))*2.6,1);opacity:var(--kc);transform:translate(calc((1 - var(--kc))*var(--jx,0px)),calc((1 - var(--kc))*var(--jy,0px))) rotate(calc((1 - var(--kc))*var(--jr,0deg)))}
+/* converge (snap toward center lane) */
+[data-fx=snap] .c{--kc:clamp(0,(var(--k,0) - var(--th,0))*3,1);opacity:var(--kc);transform:translateX(calc((1 - var(--kc))*var(--jx,0px)))}
+/* rise */
+[data-fx=rise] .w{--kc:clamp(0,(var(--k,0) - var(--th,0))*3,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*28px))}
+.cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--fm);font-size:12px;color:var(--text-secondary);transition:opacity .6s var(--ease)}
+.ring{width:40px;height:40px;color:var(--accent);transform:rotate(-90deg)}
+.ring circle{transition:stroke-dashoffset .2s linear}
+.ring .bg{stroke:rgba(243,241,235,.15)}
+.chev{width:22px;height:22px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);animation:bob 2.4s var(--ease-soft) infinite -1s}
+@keyframes bob{50%{transform:rotate(45deg) translate(5px,5px)}}
+.hero.gone .cue{opacity:0}
+/* static hero */
+.static{display:none}
+@media (max-width: 720px),(orientation: portrait) and (max-width: 1024px),(orientation: portrait) and (pointer: coarse),(orientation: landscape) and (pointer: coarse) and (max-height: 560px),(prefers-reduced-motion: reduce){
+  .hero{height:auto}
+  .stage{display:none}
+  .static{display:flex;position:relative;min-height:100svh;align-items:flex-end;padding:110px max(6vw,20px) 64px;background:#070E1A url("assets/hero-ending-m.jpg") center top/cover no-repeat;overflow:hidden}
+}
+.static::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,7,11,.8) 0%,rgba(6,7,11,.15) 22%,rgba(6,7,11,.1) 42%,#0A1322 66%,#0A1322 100%)}
+.static .in-s{position:relative;max-width:640px;text-shadow:var(--tshadow)}
+.static h1{font-size:clamp(30px,7.4vw,52px)}
+.static p{margin-top:16px;font-size:17px}
+.static .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.static .btn{text-shadow:none}
+@media (max-height:560px){.cue{display:none}}
+</style>
+<div class="hero" id="top">
+  <div class="stage" id="stage">
+    <div class="poster" id="poster"></div>
+    <video id="hero" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
+    <div class="scrim"></div>
+    <div class="fade-out"></div>
+  <div class="hb b1" data-band="0,0.24" data-fx="drift" data-spread=".4"><span class="tag">Missed call, 2:14 pm</span><p class="line split">The phone rang. You were on the ladder.</p></div>
+  <div class="hb b2" data-band="0.28,0.52" data-fx="scatter" data-spread=".5"><p class="line split">They didn't leave a voicemail. They called the next guy.</p></div>
+  <div class="hb b3" data-band="0.56,0.78" data-fx="snap" data-spread=".5"><p class="line split">DSF Consult rebuilds the whole system. First call to paid invoice.</p></div>
+  <div class="hb b4" data-band="0.82,1" data-fx="rise" data-ramp=".05">
+    <h1 class="line split">Your business, rebuilt to grow.</h1>
+    <p class="sub">Website, lead inbox, CRM, booking and invoicing in one system. We build it and run it, so you save time and grow revenue.</p>
+    <div class="row"><a class="btn btn-gold" href="#check">Book your free Leak Check</a><a class="btn btn-ghost" href="#system">See the system</a></div>
+  </div>
+  <div class="cue" id="cue" aria-hidden="true">
+    <svg class="ring" id="ring" viewBox="0 0 48 48"><circle class="bg" cx="24" cy="24" r="20" fill="none" stroke-width="3"/><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/></svg>
+    <span>Scroll</span>
+  </div>
+  </div>
+  <div class="static">
+    <div class="in-s">
+      <span class="kicker">Growth partner for GTA trades and clinics</span>
+      <h1>Your business, rebuilt to grow.</h1>
+      <p>Website, lead inbox, CRM, booking and invoicing in one system for GTA trades and clinics. We build it and run it, so you save time and grow revenue.</p>
+      <div class="row"><a class="btn btn-gold" href="#check">Book your free Leak Check</a><a class="btn btn-ghost" href="#system">See the system</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- LEAKS -->
+<style>
+.leaks-head{max-width:720px}
+.leaks-head p{color:var(--text-secondary);margin-top:18px;font-size:18px}
+.pipe{position:relative;margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px)}
+.leak{position:relative;padding:clamp(28px,3.4vw,44px);border-radius:22px;background:linear-gradient(160deg,rgba(20,34,58,.85),rgba(10,19,34,.85));border:1px solid var(--line);overflow:hidden;backdrop-filter:blur(6px)}
+.leak .door{font-family:var(--fm);font-size:13px;color:var(--text-secondary)}
+.leak h3{margin:14px 0 14px;font-size:clamp(20px,2vw,26px)}
+.leak p{color:var(--text-secondary)}
+.leak .big{font-family:var(--fd);font-size:clamp(44px,5.4vw,72px);color:var(--text-primary);line-height:1;margin-top:28px;display:block}
+.leak .big small{font-family:var(--fb);font-size:15px;color:var(--text-secondary);display:block;margin-top:10px;line-height:1.4}
+.drip{position:absolute;right:28px;top:28px;width:10px;height:120px;pointer-events:none}
+.drip i{position:absolute;left:3px;width:4px;height:4px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);opacity:0;animation:drip 4.6s var(--ease-soft) infinite}
+.drip i:nth-child(2){animation-delay:-1.5s}.drip i:nth-child(3){animation-delay:-3.1s}
+@keyframes drip{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(120px);opacity:0}}
+.sec-off .drip i{animation-play-state:paused}
+@media (max-width:760px){.pipe{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band-sec" id="leaks" aria-labelledby="leaks-h">
+  <div class="wrap">
+    <div class="leaks-head obs">
+      <span class="kicker rv">Where the money goes</span>
+      <h2 id="leaks-h" class="rv">Growth is stuck in a patchwork system.</h2>
+      <p class="rv">A website that doesn't book. Calls nobody answers. Quotes nobody follows up. Invoices nobody chases. You're the glue holding five apps together, and money slips through every gap.</p>
+    </div>
+    <div class="pipe obs">
+      <article class="leak rv">
+        <div class="drip" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="door">Front door</span>
+        <h3>Missed calls and slow replies</h3>
+        <p>Most callers won't leave a voicemail. They just dial the next number on Google, and the job is gone before you knew it existed.</p>
+        <span class="big">80%<small>of callers who hit voicemail hang up without leaving a message.</small></span>
+      </article>
+      <article class="leak rv">
+        <div class="drip" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="door">Back door</span>
+        <h3>Invoices nobody chases</h3>
+        <p>You finished the job. Now you're waiting. Chasing feels awkward when you like the client, so the money sits.</p>
+        <span class="big">11.6 days<small>late, on average, for Canadian small-business payments.</small></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR (the one interactive moment) -->
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.calc .intro p{color:var(--text-secondary);margin-top:18px;font-size:18px;max-width:46ch}
+.sliders{margin-top:34px;display:grid;gap:26px}
+.sl label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;color:var(--text-secondary)}
+.sl output{font-family:var(--fm);color:var(--text-primary);font-size:15px;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin-top:8px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--accent) var(--p,50%),rgba(143,166,196,.25) var(--p,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--accent) var(--p,50%),rgba(143,166,196,.25) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;background:var(--text-primary);border:4px solid var(--accent);clip-path:none;border-radius:50%;box-shadow:0 0 18px rgba(232,164,58,.55);transition:transform .25s var(--ease)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--text-primary);border:4px solid var(--accent);border-radius:50%}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+.result{position:relative;padding:clamp(30px,4vw,52px);border-radius:26px;background:radial-gradient(ellipse at 50% 110%,rgba(232,164,58,.22),transparent 60%),linear-gradient(170deg,#13203A,#0B1526);border:1px solid rgba(232,164,58,.28);text-align:center;overflow:hidden}
+.result::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 60px rgba(232,164,58,.25);opacity:0;animation:pulse 5s var(--ease-soft) infinite -2s;pointer-events:none}
+@keyframes pulse{50%{opacity:1}}
+.result .lab{font-family:var(--fm);font-size:13px;color:var(--text-secondary)}
+.result .total{display:block;font-family:var(--fd);font-size:clamp(40px,5.6vw,76px);color:var(--accent);line-height:1.05;margin:18px 0 10px;white-space:nowrap}
+.result .per{color:var(--text-primary);font-size:17px}
+.result .tri{width:86px;height:76px;margin:0 auto 22px;display:block}
+.result .tri path{fill:var(--accent);transition:transform .6s var(--ease),opacity .6s var(--ease);transform-origin:100% 100%;transform-box:fill-box}
+.result small{display:block;color:var(--text-secondary);margin-top:22px;font-size:14px}
+.result .btn{margin-top:26px}
+@media (max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band-sec" id="calculator" aria-labelledby="calc-h">
+  <div class="wrap calc">
+    <div class="intro obs">
+      <span class="kicker rv">The leak calculator</span>
+      <h2 id="calc-h" class="rv">Find your leak.</h2>
+      <p class="rv">Start with the biggest leak. Slide in your own numbers and watch what missed calls are really costing you.</p>
+      <div class="sliders rv">
+        <div class="sl"><label for="s-calls">Missed calls per week <output id="o-calls">12</output></label><input id="s-calls" type="range" min="1" max="60" value="12"></div>
+        <div class="sl"><label for="s-real">Share that were real jobs <output id="o-real">50%</output></label><input id="s-real" type="range" min="10" max="90" step="5" value="50"></div>
+        <div class="sl"><label for="s-win">How many you'd normally win <output id="o-win">40%</output></label><input id="s-win" type="range" min="10" max="90" step="5" value="40"></div>
+        <div class="sl"><label for="s-job">Average job value <output id="o-job">$650</output></label><input id="s-job" type="range" min="100" max="15000" step="50" value="650"></div>
+      </div>
+    </div>
+    <div class="result obs" aria-live="polite">
+      <svg class="tri rv" viewBox="0 0 86 76" aria-hidden="true">
+        <path d="M8 2H78V72H8Z" fill="none" stroke="rgba(238,240,243,.85)" stroke-width="4" style="fill:none"/>
+        <path id="tri-fill" d="M50 44H72V66H50Z"/>
+      </svg>
+      <span class="lab rv">Walking to your competitors</span>
+      <span class="total rv" id="total">$81,120</span>
+      <span class="per rv" id="per">a year, or about $1,560 a week</span>
+      <small class="rv">A rough estimate. Your free Leak Check gives you the real number.</small>
+      <a class="btn btn-gold rv" href="#check">Get my real number</a>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM -->
+<style>
+.sys-head{max-width:720px;margin-bottom:clamp(48px,6vw,80px)}
+.sys-head p{color:var(--text-secondary);margin-top:18px;font-size:18px}
+.steps{position:relative;display:grid;gap:clamp(56px,8vw,110px)}
+.thread{position:absolute;left:50%;top:0;height:100%;width:4px;transform:translateX(-50%);pointer-events:none}
+.thread path{stroke:var(--accent);stroke-width:2;fill:none;filter:drop-shadow(0 0 6px rgba(232,164,58,.7))}
+.thread .ghost{stroke:var(--line);filter:none}
+.step{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.step:nth-child(odd of .step) .media{order:2}
+.step .media{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/10;border:1px solid var(--line);background:#0B1526}
+.step .media img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.step.in .media img{transform:scale(1)}
+.step .media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,13,.55),transparent 50%)}
+.step .num{font-family:var(--fm);font-size:14px;color:var(--accent)}
+.step h3{font-size:clamp(26px,3vw,40px);margin:12px 0 16px}
+.step p{color:var(--text-secondary);font-size:18px;max-width:42ch}
+.step ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.step li{display:flex;gap:12px;align-items:baseline;color:var(--text-primary);font-size:16px}
+.step li::before{content:"";flex:none;width:7px;height:7px;background:var(--accent);transform:translateY(-1px)}
+.node{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--canvas);border:2px solid var(--accent);box-shadow:0 0 16px rgba(232,164,58,.6);z-index:2}
+@media (max-width:860px){.step{grid-template-columns:minmax(0,1fr)}.step .media{order:0!important}.thread,.node{display:none}}
+.parts{margin-top:clamp(72px,9vw,120px)}
+.parts-head h3{font-size:clamp(24px,2.6vw,34px)}
+.parts-grid{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.part{padding:24px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(170deg,rgba(20,34,58,.85),rgba(10,19,34,.85));transition:border-color .35s var(--ease),transform .35s var(--ease)}
+.part:hover{border-color:rgba(232,164,58,.5);transform:translateY(-3px)}
+.part span{font-family:var(--fm);font-size:12px;color:var(--accent)}
+.part b{display:block;margin:10px 0 8px;font-size:18px;font-weight:600}
+.part p{color:var(--text-secondary);font-size:15px}
+</style>
+<section class="band-sec" id="system" aria-labelledby="sys-h">
+  <div class="wrap">
+    <div class="sys-head obs">
+      <span class="kicker rv">How it works</span>
+      <h2 id="sys-h" class="rv">One system. First call to paid invoice.</h2>
+      <p class="rv">We rebuild your website, lead inbox, CRM, booking and invoicing as one system, then run it for you every month.</p>
+    </div>
+    <div class="steps" id="steps">
+      <svg class="thread" id="thread" aria-hidden="true" preserveAspectRatio="none"><path class="ghost" d=""/><path class="live" d=""/></svg>
+      <article class="step obs">
+        <span class="node" aria-hidden="true"></span>
+        <div class="media"><img src="assets/step-catch.jpg" alt="A single gold point of light caught and held in a dark glass field" loading="lazy" width="1600" height="1000"></div>
+        <div class="txt">
+          <span class="num">01</span>
+          <h3>Capture</h3>
+          <p>A new website, and every call, form and chat in one inbox. Missed calls get a text back in 60 seconds, and an AI receptionist answers after hours.</p>
+          <ul><li>A fast local-SEO website built to book</li><li>Missed-call text back from your own number</li><li>After-hours AI receptionist that qualifies and books</li></ul>
+        </div>
+      </article>
+      <article class="step obs">
+        <span class="node" aria-hidden="true"></span>
+        <div class="media"><img src="assets/step-follow.jpg" alt="Threads of gold light tracing a steady path through dark space" loading="lazy" width="1600" height="1000"></div>
+        <div class="txt">
+          <span class="num">02</span>
+          <h3>Convert</h3>
+          <p>Every lead moves through one pipeline until it's booked. Follow-ups run on their own, and you see the whole business on one dashboard.</p>
+          <ul><li>Quote follow-ups that sound like you</li><li>Online booking with reminders, fewer no-shows</li><li>Your own CRM, with team and referral partner logins</li></ul>
+        </div>
+      </article>
+      <article class="step obs">
+        <span class="node" aria-hidden="true"></span>
+        <div class="media"><img src="assets/step-collect.jpg" alt="Gold light pooling calmly into a polished dark basin" loading="lazy" width="1600" height="1000"></div>
+        <div class="txt">
+          <span class="num">03</span>
+          <h3>Collect and grow</h3>
+          <p>Invoices with pay links get paid faster. Then every finished job turns into a review, a rebooking or a referral.</p>
+          <ul><li>Invoices, pay links and QuickBooks sync</li><li>Review requests and win-back campaigns</li><li>A monthly scorecard and strategy call</li></ul>
+        </div>
+      </article>
+    </div>
+    <div class="parts obs">
+      <div class="parts-head rv"><span class="kicker">What we rebuild and run</span><h3>Seven parts. One partner.</h3></div>
+      <div class="parts-grid">
+        <div class="part rv"><span>01</span><b>Website and funnel</b><p>Service pages, local SEO, a booking or quote form on every page.</p></div>
+        <div class="part rv"><span>02</span><b>One lead inbox</b><p>Calls, forms, chat and messages in one place. Text back and AI receptionist.</p></div>
+        <div class="part rv"><span>03</span><b>Booking and reminders</b><p>Online booking on your real calendar, confirmations and no-show follow-up.</p></div>
+        <div class="part rv"><span>04</span><b>CRM and dashboard</b><p>One pipeline, logins for your team, and a portal for the partners who refer you work.</p></div>
+        <div class="part rv"><span>05</span><b>Quote to cash</b><p>Quotes, deposits, invoices, pay links and QuickBooks, chased for you.</p></div>
+        <div class="part rv"><span>06</span><b>Retention</b><p>Reviews after every job, win-backs, seasonal tune-ups, memberships, referrals.</p></div>
+        <div class="part rv"><span>07</span><b>Growth partnership</b><p>A monthly scorecard, a strategy call and new campaigns. Ads if you want them.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- WHO -->
+<style>
+.who{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.who p{color:var(--text-secondary);font-size:18px;margin-top:18px;max-width:44ch}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(16,28,49,.6);font-size:16px;transition:border-color .35s var(--ease),transform .35s var(--ease),background-color .35s var(--ease)}
+.chip:hover{border-color:var(--accent);transform:translateY(-2px);background:rgba(232,164,58,.08)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.chips .grp{font-family:var(--fm);font-size:13px;color:var(--text-secondary);width:100%;margin:6px 0 -2px}
+@media (max-width:860px){.who{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band-sec" id="who" aria-labelledby="who-h">
+  <div class="wrap who">
+    <div class="obs">
+      <span class="kicker rv">Who it's for</span>
+      <h2 id="who-h" class="rv">Built for owners ready to grow, not to babysit software.</h2>
+      <p class="rv">5 to 50 staff across the Greater Toronto Area. Busy, booked, and done running the business from a phone and a pile of apps.</p>
+    </div>
+    <div class="chips obs">
+      <span class="grp rv">Home services</span>
+      <span class="chip rv"><i></i>HVAC</span><span class="chip rv"><i></i>Plumbing</span><span class="chip rv"><i></i>Roofing</span><span class="chip rv"><i></i>Electrical</span><span class="chip rv"><i></i>Renovation</span>
+      <span class="grp rv">Clinics</span>
+      <span class="chip rv"><i></i>Dental</span><span class="chip rv"><i></i>Physio</span><span class="chip rv"><i></i>Chiro</span><span class="chip rv"><i></i>Med spa</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<style>
+.price-head{text-align:center;max-width:720px;margin:0 auto clamp(44px,6vw,72px)}
+.price-head .kicker{justify-content:center}
+.price-head p{color:var(--text-secondary);margin-top:18px;font-size:18px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px);align-items:stretch}
+.tier{position:relative;display:flex;flex-direction:column;padding:clamp(28px,3vw,40px);border-radius:24px;border:1px solid var(--line);background:linear-gradient(170deg,rgba(20,34,58,.88),rgba(10,19,34,.88));overflow:hidden;transition:transform .45s var(--ease),border-color .45s var(--ease)}
+.tier:hover{transform:translateY(-4px);border-color:var(--line-strong)}
+.tier .nm{font-family:var(--fm);font-size:14px;color:var(--text-secondary)}
+.tier .amt{display:flex;align-items:baseline;gap:8px;margin:18px 0 4px;font-family:var(--fd);font-size:clamp(34px,3.4vw,46px);white-space:nowrap}
+.tier .amt small{font-family:var(--fb);font-size:15px;color:var(--text-secondary)}
+.tier .from{font-size:14px;color:var(--text-secondary)}
+.tier .amt+.from{display:block;margin-bottom:4px}
+.tier p{color:var(--text-secondary);margin-top:18px}
+.tier .btn{margin-top:auto}
+.tier .sp{flex:1;min-height:28px}
+.tier.feat{border-color:rgba(232,164,58,.55);background:radial-gradient(ellipse at 50% -10%,rgba(232,164,58,.2),transparent 55%),linear-gradient(170deg,#152440,#0B1526)}
+.tier.feat::before{content:"";position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(243,185,94,.09),transparent);animation:shine 7s var(--ease-soft) infinite -2s;pointer-events:none}
+@keyframes shine{60%,100%{left:120%}}
+.tier .badge{position:absolute;top:22px;right:22px;font-family:var(--fm);font-size:12px;color:#1A1206;background:var(--accent);padding:6px 10px;border-radius:999px}
+.note{text-align:center;color:var(--text-secondary);font-size:15px;margin-top:28px}
+@media (max-width:900px){.tiers{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band-sec" id="pricing" aria-labelledby="price-h">
+  <div class="wrap">
+    <div class="price-head obs">
+      <span class="kicker rv">Growth partnerships</span>
+      <h2 id="price-h" class="rv">One system. One partner.</h2>
+      <p class="rv">Website, lead inbox, AI receptionist, CRM, booking, invoicing, reviews and win-backs. We rebuild it in 90 days, run it every month, and you keep everything.</p>
+    </div>
+    <div class="tiers obs">
+      <article class="tier rv">
+        <span class="nm">Leak Audit</span>
+        <span class="amt">$750<small>one time</small></span>
+        <span class="from">Credited to your setup</span>
+        <p>We test your calls after hours, review your leads, quotes and invoices, and put a dollar figure on every leak. Yours to keep either way.</p>
+        <span class="sp"></span>
+        <a class="btn btn-ghost" href="#check">Start with a free call</a>
+      </article>
+      <article class="tier feat rv">
+        <span class="badge">Full rebuild</span>
+        <span class="nm">DSF Business OS</span>
+        <span class="amt">$2,500<small>/month</small></span>
+        <span class="from">+ $12,500 setup · 12-month partnership</span>
+        <p>Your website and funnel, one lead inbox with missed-call text back and an after-hours AI receptionist, booking and reminders, your own CRM and dashboard with team and referral partner logins, quote to cash, reviews and win-backs, plus a monthly scorecard and strategy call.</p>
+        <span class="sp"></span>
+        <a class="btn btn-gold" href="#check">Book your free Leak Check</a>
+      </article>
+      <article class="tier rv">
+        <span class="nm">Founding partner</span>
+        <span class="amt">$1,997<small>/month</small></span>
+        <span class="from">+ $7,500 setup · first 3 businesses only</span>
+        <p>The full Business OS at a founding rate, in exchange for a case study and an introduction to one business owner you know.</p>
+        <span class="sp"></span>
+        <a class="btn btn-ghost" href="#check">Ask about a founding spot</a>
+      </article>
+    </div>
+    <p class="note obs"><span class="rv" style="display:inline-block">Pays-for-itself promise: if your dashboard doesn’t show booked jobs worth at least one month’s fee 90 days after launch, the next month is free. Ad spend is separate. You own every asset we build. Prices in CAD, plus HST.</span></p>
+  </div>
+</section>
+
+
+
+<!-- FAQ -->
+<style>
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px)}
+.faq .lead p{color:var(--text-secondary);font-size:18px;margin-top:18px}
+.qs{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:24px 0;font-size:clamp(17px,1.5vw,20px);font-weight:500;transition:color .3s var(--ease)}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--accent)}
+summary .pm{flex:none;width:10px;height:10px;background:var(--accent);transform:rotate(0);transition:transform .45s var(--ease)}
+details[open] summary .pm{transform:rotate(45deg)}
+details .ans{color:var(--text-secondary);padding:0 0 26px;max-width:60ch;font-size:17px}
+@media (max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band-sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq">
+    <div class="lead obs">
+      <span class="kicker rv">Straight answers</span>
+      <h2 id="faq-h" class="rv">Questions owners ask us.</h2>
+      <p class="rv">Don't see yours? Ask it on your free call.</p>
+    </div>
+    <div class="qs obs">
+      <details class="rv"><summary>What do I actually get?<span class="pm" aria-hidden="true"></span></summary><p class="ans">One system that runs your front office: a new website, every call, form and chat in one inbox, missed-call text back, an after-hours AI receptionist, online booking with reminders, your own CRM and dashboard, invoices with pay links, and review and win-back campaigns. We build it in 90 days and run it with you every month.</p></details>
+      <details class="rv"><summary>What if it doesn't pay for itself?<span class="pm" aria-hidden="true"></span></summary><p class="ans">If your dashboard doesn't show booked jobs worth at least one month's fee 90 days after launch, the next month is on us. It's a fee credit, not a promise of revenue, and the numbers are right there for you to check.</p></details>
+      <details class="rv"><summary>Will my customers have to talk to a robot?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Not unless you want them to. We start with a text back from your number, written in your voice. You decide if AI answers the phone.</p></details>
+      <details class="rv"><summary>I'm not a tech person. Is that a problem?<span class="pm" aria-hidden="true"></span></summary><p class="ans">No. We set it up inside the tools you already use, and your team gets a 30-minute walkthrough.</p></details>
+      <details class="rv"><summary>Will invoice reminders annoy my good clients?<span class="pm" aria-hidden="true"></span></summary><p class="ans">They're polite, on schedule, and you approve the wording. Clients pay faster when they're reminded, and you never have to make the awkward call.</p></details>
+      <details class="rv"><summary>Is it legal to text my customers?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Yes, when it's done right. Every message follows Canada's anti-spam rules (CASL), with clear sender details and an easy opt-out.</p></details>
+      <details class="rv"><summary>What happens if something breaks?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Every partnership includes daily monitoring. If a message stops sending, we know before you do.</p></details>
+      <details class="rv"><summary>How fast will I see results?<span class="pm" aria-hidden="true"></span></summary><p class="ans">Most clients see recovered calls in the first week. Collections improve over the first month.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL FORM -->
+<style>
+.final{position:relative;max-width:820px;margin-inline:auto;text-align:center}
+.final .kicker{justify-content:center}
+.final > p{color:var(--text-secondary);font-size:18px;margin:18px auto 0;max-width:52ch}
+form.lead{margin-top:44px;text-align:left;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:clamp(24px,4vw,44px);border-radius:26px;border:1px solid rgba(232,164,58,.3);background:linear-gradient(170deg,rgba(23,26,39,.92),rgba(10,19,34,.92));backdrop-filter:blur(10px)}
+.f{display:grid;gap:8px}
+.f.full{grid-column:1/-1}
+.f label{font-size:14px;color:var(--text-secondary)}
+.f input,.f select,.f textarea{width:100%;font:16px/1.4 var(--fb);color:var(--text-primary);background:rgba(8,9,13,.7);border:1px solid var(--line-strong);border-radius:12px;padding:14px 16px;transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.f textarea{min-height:110px;resize:vertical}
+.f select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,164,58,.2)}
+form.lead .btn{grid-column:1/-1;justify-self:start;margin-top:6px}
+.consent{grid-column:1/-1;font-size:13px;color:var(--text-secondary)}
+.ok{display:none;grid-column:1/-1;text-align:center;padding:30px 10px}
+.ok svg{width:64px;height:58px}
+.ok svg path{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1.2s var(--ease)}
+form.lead.sent .ok{display:block}
+form.lead.sent .ok svg path{stroke-dashoffset:0}
+form.lead.sent > :not(.ok){display:none}
+.ok h3{margin-top:18px}
+.ok p{color:var(--text-secondary);margin-top:10px}
+@media (max-width:640px){form.lead{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band-sec" id="check" aria-labelledby="check-h">
+  <div class="wrap final obs">
+    <span class="kicker rv">Free Leak Check</span>
+    <h2 id="check-h" class="rv">Find out what's holding growth back.</h2>
+    <p class="rv">A free 20-minute call. You'll leave with your missed-call number, a map of where leads and cash slip through, and three fixes, whether you hire us or not.</p>
+    <form class="lead rv" id="form" novalidate>
+      <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required placeholder="First and last"></div>
+      <div class="f"><label for="f-biz">Business name</label><input id="f-biz" name="business" autocomplete="organization" required placeholder="e.g. North Shore Heating"></div>
+      <div class="f"><label for="f-trade">Trade</label><select id="f-trade" name="trade" required><option value="">Choose one</option><option>HVAC</option><option>Plumbing</option><option>Roofing</option><option>Electrical</option><option>Renovation</option><option>Dental</option><option>Physio</option><option>Chiro</option><option>Med spa</option><option>Something else</option></select></div>
+      <div class="f"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder="(416) 555-0123"></div>
+      <div class="f full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="you@business.ca"></div>
+      <div class="f full"><label for="f-msg">What's your biggest headache?</label><textarea id="f-msg" name="message" placeholder="Missed calls, slow quotes, late payers, all of the above..."></textarea></div>
+      <p class="consent">By sending this, you agree that DSF Consult can contact you about your Leak Check. No spam, ever.</p>
+      <button class="btn btn-gold" type="submit">Book my free Leak Check</button>
+      <div class="ok" role="status"><svg viewBox="0 0 64 58" aria-hidden="true"><path d="M6 3H58V55H6Z"/></svg><h3>Got it.</h3><p>Opening the calendar so you can pick a time for your Leak Check. <a id="book-link" href="https://calendly.com/canadianaiworkforce-support/30min" style="color:var(--accent)">Open it now</a></p></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<style>
+footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:56px 0 44px;background:linear-gradient(to bottom,rgba(8,9,13,.6),var(--canvas))}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px}
+.foot nav{display:flex;flex-wrap:wrap;gap:20px;font-size:15px}
+.foot nav a{color:var(--text-secondary);text-decoration:none;transition:color .3s var(--ease)}
+.foot nav a:hover{color:var(--text-primary)}
+.legal{margin-top:34px;color:var(--text-secondary);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 24px}
+.legal a{color:inherit;text-decoration:none}.legal a:hover{color:var(--text-primary)}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="#top" aria-label="DSF Consult home"><span class="dsf">DSF</span><i class="dot" aria-hidden="true"></i><i class="bar" aria-hidden="true"></i><span class="consult">CONSULT</span></a><p class="tagl">Growth systems for GTA trades and clinics.</p></div>
+      <nav aria-label="Footer"><a href="#leaks">The leaks</a><a href="#system">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#check">Free Leak Check</a></nav>
+    </div>
+    <div class="legal"><span>&copy; 2026 DSF Consult. Suite 230B, 55 Nugget Ave, Scarborough, ON</span><span><a href="tel:+17093417322">709-341-7322</a> · <a href="tel:+17093418765">709-341-8765</a> · <a href="mailto:Support@canadianaiworkforce.com">Support@canadianaiworkforce.com</a></span><span>Website, CRM, booking and invoicing systems for GTA trades and clinics.</span></div>
+  </div>
+</footer>
+
+<script>
+{
+/* ---------- config ---------- */
+const VIDEO_URL='assets/hero-scrub.mp4';
+const VIDEO_BYTES=6541270;
+const FORM_ENDPOINT='';   /* optional: a Formspree URL to also email each lead */
+const BOOKING_URL='https://calendly.com/canadianaiworkforce-support/30min';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const smooth=(p,e0,e1)=>{const t=clamp((p-e0)/(e1-e0),0,1);return t*t*(3-2*t)};
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- nav ---------- */
+const nav=$('#nav');let navSolid=null;
+function navUpdate(){const s=scrollY>40;if(s!==navSolid){navSolid=s;nav.classList.toggle('solid',s)}}
+
+/* ---------- split text ---------- */
+function rng(seed){let s=seed>>>0;return()=>(s=(s*1664525+1013904223)>>>0)/4294967296}
+$$('.hb').forEach((band,bi)=>{
+  const el=band.querySelector('.split');const fx=band.dataset.fx;const spread=parseFloat(band.dataset.spread||'.45');
+  const text=el.textContent;const r=rng(97+bi*31);
+  const words=text.split(' ');const total=text.replace(/ /g,'').length;let ci=0;
+  const vis=document.createElement('span');vis.setAttribute('aria-hidden','true');
+  words.forEach((w,wi)=>{
+    const ws=document.createElement('span');ws.className='w';
+    if(fx==='drift'||fx==='rise'){ws.style.setProperty('--th',(wi/words.length*spread).toFixed(3))}
+    [...w].forEach(ch=>{
+      const c=document.createElement('span');c.className='c';c.textContent=ch;
+      if(fx==='scatter'){c.style.setProperty('--th',(r()*spread).toFixed(3));c.style.setProperty('--jx',((r()-.5)*90).toFixed(1)+'px');c.style.setProperty('--jy',((r()-.2)*70).toFixed(1)+'px');c.style.setProperty('--jr',((r()-.5)*40).toFixed(1)+'deg')}
+      if(fx==='snap'){c.style.setProperty('--th',(ci/total*spread+r()*.06).toFixed(3));c.style.setProperty('--jx',(-30-r()*50).toFixed(1)+'px')}
+      ws.appendChild(c);ci++;
+    });
+    vis.appendChild(ws);if(wi<words.length-1)vis.appendChild(document.createTextNode(' '));
+  });
+  const sr=document.createElement('span');sr.className='sr';sr.textContent=text;
+  el.textContent='';el.append(sr,vis);
+});
+
+/* ---------- hero scrub ---------- */
+const hero=$('.hero'),stage=$('#stage'),video=$('#hero'),posterLayer=$('#poster'),ring=$('#ring'),cue=$('#cue');
+const bands=$$('.hb').map((el,i,arr)=>{const [a,b]=el.dataset.band.split(',').map(Number);return{el,a,b,first:i===0,last:i===arr.length-1,ramp:el.dataset.ramp?parseFloat(el.dataset.ramp):0,op:-1,k:-1,ks:-1,kb:-1,live:null}});
+let target=0,shown=0,rafId=null,lastTick=0,heroOnScreen=true,scrubOn=false,inited=false,loadK=0,loadStart=0;
+function heroProgress(){const r=hero.getBoundingClientRect();const range=hero.offsetHeight-innerHeight;return range>0?clamp(-r.top/range,0,1):0}
+let seekBusy=false,pendingTime=null;
+function requestSeek(t){if(!video.duration||!isFinite(video.duration))return;if(seekBusy){pendingTime=t;return}seekBusy=true;video.currentTime=Math.min(t,video.duration-0.04)}
+video.addEventListener('seeked',()=>{seekBusy=false;if(pendingTime!==null){const t=pendingTime;pendingTime=null;requestSeek(t)}});
+video.addEventListener('error',()=>{seekBusy=false;pendingTime=null;failVideo()});
+
+function updateCaptions(p,now){
+  if(loadStart&&loadK<1){loadK=clamp((now-loadStart)/1400,0,1);loadK=1-Math.pow(1-loadK,3)}
+  for(const b of bands){
+    const f=Math.min(.02,(b.b-b.a)/3);
+    const o=Math.round((b.first?1:smooth(p,b.a,b.a+f))*(b.last?1:1-smooth(p,b.b-f,b.b))*1000)/1000;
+    const ramp=b.ramp||Math.min(.025,(b.b-b.a)*.35);
+    let k=clamp((p-b.a)/ramp,0,1);if(b.first)k=Math.max(k,loadK);
+    if(Math.abs(o-b.op)>.004){b.op=o;b.el.style.opacity=o}
+    const live=o>.5;if(live!==b.live){b.live=live;b.el.classList.toggle('live',live)}
+    if(Math.abs(k-b.k)>.008||(k===1&&b.k!==1)){b.k=k;b.el.style.setProperty('--k',k.toFixed(3))}
+    if(b.last){const ks=clamp((k-.6)*4,0,1),kb=clamp((k-.75)*5,0,1);
+      if(Math.abs(ks-b.ks)>.008||(ks===1&&b.ks!==1)){b.ks=ks;b.el.style.setProperty('--ks',ks.toFixed(3))}
+      if(Math.abs(kb-b.kb)>.008||(kb===1&&b.kb!==1)){b.kb=kb;b.el.style.setProperty('--kb',kb.toFixed(3))}}
+  }
+  const gone=p>.03;if(gone!==hero._gone){hero._gone=gone;hero.classList.toggle('gone',gone)}
+}
+function tick(now){
+  const dt=Math.min(100,now-(lastTick||now));lastTick=now;
+  shown+=(target-shown)*(1-Math.pow(1-.16,dt/16.667));
+  const settled=Math.abs(target-shown)<.0005&&loadK>=1;
+  if(settled){shown=target;rafId=null;lastTick=0}else{rafId=requestAnimationFrame(tick)}
+  if(video.duration)requestSeek(shown*video.duration);
+  updateCaptions(shown,now);
+}
+function kick(){if(rafId===null&&scrubOn&&heroOnScreen)rafId=requestAnimationFrame(tick)}
+function onScroll(){target=heroProgress();kick()}
+new IntersectionObserver(e=>{heroOnScreen=e[0].isIntersecting;if(heroOnScreen)kick()}).observe(hero);
+
+function makeChevron(){const d=document.createElement('div');d.className='chev';return d}
+function failVideo(){if(ring.isConnected)ring.replaceWith(makeChevron());stage.classList.add('video-failed')}
+async function loadHeroBlob(){
+  const ctrl=new AbortController();let wd=setTimeout(()=>ctrl.abort(),20000);
+  const res=await fetch(VIDEO_URL,{priority:'low',signal:ctrl.signal});
+  if(!res.ok)throw new Error('video '+res.status);
+  const total=Number(res.headers.get('Content-Length'))||VIDEO_BYTES;
+  const reader=res.body.getReader();const chunks=[];let got=0,last=0;
+  for(;;){const {done,value}=await reader.read();if(done)break;clearTimeout(wd);wd=setTimeout(()=>ctrl.abort(),20000);chunks.push(value);got+=value.length;const fr=Math.min(1,got/total),n=performance.now();if(n-last>100||fr===1){last=n;ring.style.setProperty('--ld',Math.round(126*(1-fr)))}}
+  clearTimeout(wd);ring.style.setProperty('--ld',0);
+  video.src=URL.createObjectURL(new Blob(chunks,{type:'video/mp4'}));video.load();
+  video.addEventListener('canplay',()=>{requestSeek(heroProgress()*video.duration);stage.classList.add('video-ready');setTimeout(()=>{if(ring.isConnected)ring.replaceWith(makeChevron())},700)},{once:true});
+}
+function initHeroOnce(){
+  if(inited)return;inited=true;
+  posterLayer.style.backgroundImage="url('assets/hero-poster.jpg')";
+  let started=false;const start=()=>{if(started)return;started=true;loadHeroBlob().catch(failVideo)};
+  const img=new Image();img.onload=start;img.onerror=start;img.src='assets/hero-poster.jpg';setTimeout(start,4000);
+}
+const GATES=['(max-width: 720px)','(orientation: portrait) and (max-width: 1024px)','(orientation: portrait) and (pointer: coarse)','(orientation: landscape) and (pointer: coarse) and (max-height: 560px)','(prefers-reduced-motion: reduce)'];
+const MQLS=GATES.map(q=>matchMedia(q));
+function enableScrub(){if(scrubOn)return;scrubOn=true;initHeroOnce();addEventListener('scroll',onScroll,{passive:true});bands.forEach(b=>{b.op=-1;b.k=-1;b.ks=-1;b.kb=-1;b.el.style.display=''});unpinFinalStates();if(!loadStart)loadStart=performance.now();onScroll()}
+function disableScrub(){if(!scrubOn){bands.forEach(b=>b.el.style.display='none');return}scrubOn=false;removeEventListener('scroll',onScroll);if(rafId!==null){cancelAnimationFrame(rafId);rafId=null}bands.forEach(b=>b.el.style.display='none')}
+function applyHeroMode(){if(MQLS.some(m=>m.matches))disableScrub();else enableScrub()}
+MQLS.forEach(m=>m.addEventListener('change',applyHeroMode));
+
+/* ---------- reveals ---------- */
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);setTimeout(()=>e.target.classList.add('done'),1400)}}},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+$$('.obs').forEach(el=>io.observe(el));
+const secObs=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('sec-off',!e.isIntersecting)));
+$$('section.band-sec').forEach(s=>secObs.observe(s));
+document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('paused',document.hidden);if(fieldApi)fieldApi.setPaused(document.hidden)});
+
+/* ---------- self-drawing thread ---------- */
+const steps=$('#steps'),thread=$('#thread'),tLive=thread.querySelector('.live'),tGhost=thread.querySelector('.ghost');let tLen=0,lastDraw=-1;
+function layoutThread(){const h=steps.offsetHeight;thread.setAttribute('viewBox',`0 0 4 ${h}`);thread.style.height=h+'px';const d=`M2 0 L2 ${h}`;tLive.setAttribute('d',d);tGhost.setAttribute('d',d);tLen=h;tLive.style.strokeDasharray=h;lastDraw=-1;drawThread()}
+function drawThread(force){if(!tLen)return;const r=steps.getBoundingClientRect();let p=clamp((innerHeight*.6-r.top)/r.height,0,1);if(RM.matches||force)p=1;const v=Math.round(tLen*(1-p));if(v!==lastDraw){lastDraw=v;tLive.style.strokeDashoffset=v}}
+new ResizeObserver(layoutThread).observe(steps);
+
+/* ---------- calculator ---------- */
+const S={calls:$('#s-calls'),real:$('#s-real'),win:$('#s-win'),job:$('#s-job')};
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-CA');
+let shownTotal=0,calcRaf=null,calcTarget=0;
+function calc(){
+  for(const k in S){const el=S[k];el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%')}
+  $('#o-calls').textContent=S.calls.value;$('#o-real').textContent=S.real.value+'%';$('#o-win').textContent=S.win.value+'%';$('#o-job').textContent=fmt(+S.job.value);
+  const yr=S.calls.value*(S.real.value/100)*(S.win.value/100)*S.job.value*52;calcTarget=yr;
+  $('#per').textContent='a year, or about '+fmt(yr/52)+' a week';
+  const s=clamp(yr/250000,.15,1);$('#tri-fill').style.transform=`scale(${(0.55+0.45*s).toFixed(3)})`;
+  if(RM.matches){shownTotal=yr;$('#total').textContent=fmt(yr);return}
+  if(!calcRaf)calcRaf=requestAnimationFrame(function step(){shownTotal+=(calcTarget-shownTotal)*.18;if(Math.abs(calcTarget-shownTotal)<1)shownTotal=calcTarget;$('#total').textContent=fmt(shownTotal);calcRaf=shownTotal===calcTarget?null:requestAnimationFrame(step)});
+}
+Object.values(S).forEach(el=>el.addEventListener('input',calc));calc();
+
+/* ---------- form ---------- */
+$('#form').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target;const bad=[...f.querySelectorAll('[required]')].find(i=>!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value)));
+  if(bad){bad.focus();bad.style.borderColor='#E36A5C';setTimeout(()=>bad.style.borderColor='',1800);return}
+  if(FORM_ENDPOINT){try{await fetch(FORM_ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)})}catch(err){}}
+  f.classList.add('sent');
+  const u=new URL(BOOKING_URL);u.searchParams.set('name',f.name.value.trim());u.searchParams.set('email',f.email.value.trim());
+  u.searchParams.set('a1',[f.business.value,f.trade.value,f.phone.value,f.message.value].map(v=>v.trim()).filter(Boolean).join(' | ').slice(0,900));
+  const go=$('#book-link');if(go)go.href=u.toString();
+  setTimeout(()=>{location.assign(u.toString())},1400);
+});
+
+/* ---------- reduced motion pins ---------- */
+function pinToFinalStates(){drawThread(true);$$('.obs').forEach(el=>el.classList.add('in','done'));if(fieldApi)fieldApi.setStatic(true)}
+function unpinFinalStates(){if(!RM.matches){lastDraw=-1;drawThread();if(fieldApi)fieldApi.setStatic(false)}}
+RM.addEventListener('change',e=>{if(e.matches)pinToFinalStates();else applyHeroMode()});
+
+/* ---------- page scroll ---------- */
+let scrollQueued=false;
+addEventListener('scroll',()=>{if(scrollQueued)return;scrollQueued=true;requestAnimationFrame(()=>{scrollQueued=false;navUpdate();drawThread();if(fieldApi)fieldApi.scroll()})},{passive:true});
+navUpdate();
+
+let fieldApi=null;
+window.__dsf={setField(api){fieldApi=api;if(RM.matches)api.setStatic(true);api.scroll()}};
+applyHeroMode();
+if(RM.matches)pinToFinalStates();
+}
+</script>
+
+<!-- Three.js gold field: scattered sparks that gather into the square as you approach the Leak Check -->
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
+{
+const canvas=document.getElementById('field');
+const small=matchMedia('(max-width: 720px)').matches;
+const N=small?900:1800;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:true,powerPreference:'low-power'})}catch(e){canvas.remove()}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(50,1,.1,100);cam.position.z=14;
+const rand=new Float32Array(N*3),tri=new Float32Array(N*3),seed=new Float32Array(N),size=new Float32Array(N);
+let s=7;const r=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
+const SQ=[[-3.4,3.4],[3.4,3.4],[3.4,-3.4],[-3.4,-3.4]];
+for(let i=0;i<N;i++){
+  rand[i*3]=(r()-.5)*30;rand[i*3+1]=(r()-.5)*20;rand[i*3+2]=(r()-.5)*10-2;
+  let x,y;
+  if(i%3===0){const t=r();const e=Math.floor(r()*4);const P=SQ.at(e),Q=SQ.at((e+1)%4);x=P[0]+(Q[0]-P[0])*t;y=P[1]+(Q[1]-P[1])*t}
+  else{const k=.3;x=(1.4+r()*2)*k*2;y=(-3.4+r()*2)*k*2}
+  tri[i*3]=x;tri[i*3+1]=y;tri[i*3+2]=(r()-.5)*.6;
+  seed[i]=r();size[i]=.6+r()*1.6;
+}
+const g=new THREE.BufferGeometry();
+g.setAttribute('position',new THREE.BufferAttribute(rand,3));
+g.setAttribute('aTri',new THREE.BufferAttribute(tri,3));
+g.setAttribute('aSeed',new THREE.BufferAttribute(seed,1));
+g.setAttribute('aSize',new THREE.BufferAttribute(size,1));
+const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  uniforms:{uT:{value:0},uP:{value:0},uPR:{value:renderer.getPixelRatio()},uCol:{value:new THREE.Color('#E8A43A')},uHot:{value:new THREE.Color('#FFE2A8')}},
+  vertexShader:`uniform float uT,uP,uPR;attribute vec3 aTri;attribute float aSeed,aSize;varying float vA,vH;
+  void main(){float d=clamp(uP*1.25-aSeed*.25,0.,1.);d=d*d*(3.-2.*d);
+    vec3 p=position;p.y-=mod(uT*.18*(.4+aSeed)+aSeed*20.,20.)-10.;p.y=mod(p.y+10.,20.)-10.;
+    p.x+=sin(uT*.3+aSeed*12.)*.35;
+    vec3 q=aTri+vec3(sin(uT*.8+aSeed*30.)*.04,cos(uT*.7+aSeed*20.)*.04,0.);
+    vec3 pos=mix(p,q,d);
+    vec4 mv=modelViewMatrix*vec4(pos,1.);gl_Position=projectionMatrix*mv;
+    gl_PointSize=aSize*uPR*(28./-mv.z)*(1.+d*.3);
+    vA=(.25+.55*aSeed)*(.55+.45*sin(uT*1.3+aSeed*40.))*(1.-.35*(1.-d)*step(.85,aSeed))+d*.35;vH=d;}`,
+  fragmentShader:`uniform vec3 uCol,uHot;varying float vA,vH;void main(){vec2 c=gl_PointCoord-.5;float r=length(c);float a=smoothstep(.5,0.,r);a*=a;gl_FragColor=vec4(mix(uCol,uHot,a*.6+vH*.2),a*vA);}`});
+const pts=new THREE.Points(g,mat);scene.add(pts);
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<720?19:14;cam.updateProjectionMatrix()}
+resize();addEventListener('resize',resize);
+let paused=false,isStatic=false,raf=null,pT=0,pShown=0,t0=performance.now(),last=t0;
+const check=document.getElementById('check'),heroEl=document.querySelector('.hero');
+function progress(){const hb=heroEl.getBoundingClientRect().bottom;const cr=check.getBoundingClientRect();return Math.min(1,Math.max(0,(innerHeight-hb)/Math.max(1,(innerHeight-hb)+(cr.top-innerHeight*.15))))}
+function frame(now){
+  const dt=Math.min(100,now-last);last=now;
+  pShown+=(pT-pShown)*(1-Math.pow(1-.08,dt/16.667));
+  mat.uniforms.uT.value=(now-t0)/1000;mat.uniforms.uP.value=pShown;
+  renderer.render(scene,cam);
+  raf=(paused||isStatic)?null:requestAnimationFrame(frame);
+}
+function go(){if(raf===null&&!paused)raf=requestAnimationFrame(frame)}
+const api={
+  scroll(){pT=progress();if(isStatic){pShown=pT;frame(performance.now())}else go()},
+  setPaused(v){paused=v;if(!v)go()},
+  setStatic(v){isStatic=v;if(v){pShown=pT=progress();mat.uniforms.uT.value=2;mat.uniforms.uP.value=pShown;renderer.render(scene,cam)}else go()}
+};
+window.__dsf&&window.__dsf.setField(api);
+go();
+}
+}
+</script>
+</body>
+</html>
