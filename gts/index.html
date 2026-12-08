@@ -497,7 +497,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
 const money=n=>'$'+Math.round(n).toLocaleString('en-CA');
 const HF='https://d8j0ntlcm91z4.cloudfront.net/user_3HBUL7UlxMaGFHhn0HLlkxP5hWG/hf_20261208_';
-const IMG={tower:HF+'175552_220ecb1c-6639-41d7-a88a-e1d73b9abb3c.png',closet:HF+'175554_5d6cacb1-92ed-48a0-b98f-5d4743d447f2.png',coil:HF+'175551_9717ac06-39d3-4d60-af49-70850145febe.png',pan:HF+'175555_3329cac6-e42f-46bf-b8f2-0a53e788728e.png',valve:HF+'175553_81289e46-3bd1-4cad-9bff-47562594d2e8.png',motor:HF+'175552_821b7e2c-8640-419e-ac16-6da37259bc51.png',dryer:HF+'175555_6bb3a7a1-97af-43f6-aaf1-ddcfb5bf3ba7.png',newunit:HF+'175555_da81dc0c-7bab-4b61-96ec-342b2aff035b.png',tech:HF+'175556_619b6c52-e885-430a-97a5-63fcbd3217cd.png',plan:HF+'175552_fc06812c-77f2-49ce-bedd-7ef7bfce48f2.png'};
+const LI='/gts/img/';
+const IMG={tower:LI+'tower.jpg',closet:LI+'closet.jpg',coil:LI+'coil.jpg',pan:LI+'pan.jpg',valve:LI+'valve.jpg',motor:LI+'motor.jpg',dryer:LI+'dryer.jpg',newunit:LI+'newunit.jpg',tech:LI+'tech.jpg',plan:HF+'175552_fc06812c-77f2-49ce-bedd-7ef7bfce48f2.png'};
 const FIMG={coil:'coil',pan:'pan',valve:'valve',motor:'motor',filter:'coil',unit:'closet',dryer:'dryer',thermo:'closet'};
 function suitePhotos(s){const a=['closet',...s.finds.map(k=>FIMG[k])];if(s.st==='done')a.push('newunit');return [...new Set(a)]}
 const CAP={closet:'Fan coil closet, panel off',coil:'Coil fins',pan:'Drain pan',valve:'Control valve',motor:'Blower and motor',dryer:'Dryer exhaust',newunit:'After: new unit installed'};
