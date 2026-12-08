@@ -211,7 +211,7 @@ table.t tr.hl td{background:#FFFBF2}
 .ph.img img{width:100%;height:100%;object-fit:cover;display:block}
 .ph.img span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font:10.5px var(--fb);padding:10px 6px 4px;text-align:left}
 .hero{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-bottom:18px}
-.hero figure{margin:0;border-radius:12px;overflow:hidden;position:relative;background:#ddd;aspect-ratio:16/9}
+.hero figure{margin:0;border-radius:12px;overflow:hidden;position:relative;background:#ddd;height:230px}
 .hero img{width:100%;height:100%;object-fit:cover;display:block}
 .hero figcaption{position:absolute;left:10px;bottom:10px;background:rgba(11,22,38,.78);color:#fff;font-size:12px;padding:4px 8px;border-radius:6px}
 .bimg{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;margin-bottom:16px}
@@ -676,7 +676,7 @@ function renderBuilding(){
 function openSuite(id,quiet){
   const s=suites().find(x=>x.id===id);sel=id;if(!quiet)renderBuilding();
   const active=!['ni','pass'].includes(s.st);
-  const hist=[];if(s.st!=='ni')hist.push(['Inspected',`Nov ${s.d} · ${s.tech} · ${s.photos} photos`]);
+  const hist=[];if(s.st!=='ni')hist.push(['Inspected',`Nov ${s.d} · ${s.tech} · ${suitePhotos(s).length} photos`]);
   if(active){hist.push(['Included in building report',`Nov ${Math.min(s.d+2,30)} · sent to ${B.pm}`]);const idx=ORDER.indexOf(s.st);
     if(idx>=3)hist.push(['Quote sent to owner','Email and text with approval link']);if(idx>=4)hist.push(['Owner opened quote','Reminder day 3 sent']);if(idx>=5)hist.push(['Accepted · 25% deposit paid','Card payment']);if(idx===6)hist.push(['Visit booked','Tue 9:00 to 11:00 · Marco R.']);if(idx===7)hist.push(['Work completed · balance invoiced','Completion photos added'])}
   const pk=suitePhotos(s);const ph=s.st==='ni'?'':`<div class="sec">Photos (${pk.length}) · tap to enlarge</div><div class="photos">${pk.slice(0,6).map(k=>phTile(k,'Suite '+s.id+' · '+s.tech)).join('')}</div>`;
