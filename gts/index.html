@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSF Business OS · Demo for GTS Services</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Interactive demo of the DSF Consult Business OS for condo HVAC building programs. Sample data only.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2315325C'/%3E%3Ctext x='9' y='45' font-family='Arial Black,Arial' font-weight='900' font-size='34' fill='%23EEF0F3'%3ED%3C/text%3E%3Crect x='40' y='35' width='10' height='10' fill='%23E8A43A'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Archivo";font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(../assets/fonts/archivo-wdth.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-display:swap;font-weight:400;src:url(../assets/fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-display:swap;font-weight:500;src:url(../assets/fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-display:swap;font-weight:600;src:url(../assets/fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-display:swap;font-weight:400;src:url(../assets/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+:root{
+  --bg:#0A1322;--panel:#101C31;--panel2:#14223A;--line:#22324D;--line2:#2E4163;
+  --ink:#EEF0F3;--muted:#A7B2C4;--dim:#74839B;--accent:#E8A43A;--accent2:#F3B95E;
+  --good:#4CB782;--warn:#E8A43A;--bad:#E36A5C;--info:#6BA3E8;--violet:#A98BE8;
+  --fd:"Archivo","Arial Narrow",system-ui,sans-serif;--fb:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--fm:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--fb);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent2)}
+[hidden]{display:none!important}
+.mono{font-family:var(--fm);font-size:12px;letter-spacing:.02em}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(10,19,34,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1320px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;color:var(--ink);text-decoration:none}
+.logo .dsf{font:800 22px/1 var(--fd);font-stretch:92%}
+.logo .dot{width:6px;height:6px;background:var(--accent);margin:0 10px 0 2px;align-self:flex-end;transform:translateY(-3px)}
+.logo .lb{width:1px;height:22px;background:rgba(167,178,196,.45);margin-right:10px}
+.logo .cs{font:500 10px/1 var(--fb);letter-spacing:.42em}
+.prod{font:600 14px var(--fb);color:var(--muted);padding-left:14px;border-left:1px solid var(--line)}
+.prod b{color:var(--ink)}
+.spacer{flex:1}
+.badge{font:500 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid rgba(232,164,58,.45);color:var(--accent2);background:rgba(232,164,58,.08)}
+.bsel{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:8px 12px;color:var(--ink);font:500 14px var(--fb)}
+
+/* intro */
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+.intro{padding:26px 0 8px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end}
+.intro h1{font:700 clamp(26px,3.2vw,40px)/1.08 var(--fd);font-stretch:92%;letter-spacing:-.01em;margin:0 0 10px}
+.intro h1 i{font-style:normal;color:var(--accent)}
+.intro p{margin:0;color:var(--muted);max-width:640px}
+.howto{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.howto b{color:var(--ink)}
+.howto ol{margin:6px 0 0;padding-left:18px}
+
+/* tabs */
+.tabs{display:flex;gap:4px;margin:22px 0 18px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{background:none;border:0;padding:12px 16px;color:var(--muted);font-weight:600;border-bottom:2px solid transparent;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
+.tab .n{font:500 11px var(--fm);color:var(--dim);margin-left:6px}
+
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .l{font:500 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.kpi .v{font:700 28px/1.1 var(--fd);font-stretch:92%;margin-top:6px}
+.kpi .s{font-size:12.5px;color:var(--muted)}
+
+/* building grid */
+.bl{display:grid;grid-template-columns:1fr 380px;gap:18px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h2{font:700 19px/1.2 var(--fd);font-stretch:92%;margin:0 0 4px}
+.card .sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;border:1px solid var(--line2);background:var(--panel2);font-size:12.5px;color:var(--muted)}
+.chip i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.chip.on{border-color:var(--accent);color:var(--ink)}
+.chip .c{font:500 11px var(--fm);color:var(--dim)}
+.gridwrap{overflow-x:auto;padding-bottom:6px}
+.grid{display:grid;grid-template-columns:44px repeat(20,minmax(22px,1fr));gap:3px;min-width:560px}
+.fl{font:500 10.5px/22px var(--fm);color:var(--dim);text-align:right;padding-right:6px}
+.su{height:22px;border-radius:4px;border:0;padding:0;position:relative;transition:transform .12s,opacity .2s,outline-color .2s;outline:2px solid transparent;outline-offset:1px}
+.su:hover{transform:scale(1.25);z-index:2}
+.su.sel{outline-color:var(--ink)}
+.su.dim{opacity:.12}
+.colh{font:500 10px var(--fm);color:var(--dim);text-align:center}
+.s-ni{background:#2A3A55}.s-pass{background:#2E6B53}.s-def{background:var(--bad)}.s-sent{background:var(--accent)}.s-view{background:var(--accent2)}.s-acc{background:var(--violet)}.s-book{background:var(--info)}.s-done{background:var(--good)}
+.gridnote{margin-top:10px;font-size:12.5px;color:var(--dim)}
+
+/* suite panel */
+.sp{position:sticky;top:80px}
+.sp .empty{color:var(--muted);font-size:14px;padding:26px 6px;text-align:center}
+.sp .empty b{display:block;color:var(--ink);font:700 18px var(--fd);margin-bottom:6px}
+.sh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.sh h3{font:700 24px/1 var(--fd);font-stretch:92%;margin:0}
+.st{font:500 11px var(--fm);text-transform:uppercase;letter-spacing:.06em;padding:5px 9px;border-radius:999px;color:#0A1322}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13px;color:var(--muted);margin-bottom:14px}
+.meta b{color:var(--ink);font-weight:500;display:block}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.ph{border-radius:10px;overflow:hidden;border:1px solid var(--line2);background:#0B1526}
+.ph svg{display:block;width:100%;height:auto}
+.ph span{display:block;font-size:11px;color:var(--muted);padding:5px 7px;line-height:1.3}
+.sec{font:500 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:14px 0 8px}
+.finds{margin:0;padding:0;list-style:none;font-size:13.5px}
+.finds li{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.sev{flex:none;width:8px;height:8px;border-radius:2px;margin-top:7px}
+.qt{width:100%;border-collapse:collapse;font-size:13.5px}
+.qt td{padding:6px 0;border-bottom:1px solid var(--line)}
+.qt td:last-child{text-align:right;font-family:var(--fm);font-size:12.5px}
+.qt tr.t td{border:0;font-weight:600;color:var(--ink);padding-top:9px}
+.tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--line2);font-size:13px}
+.tl li{position:relative;padding:0 0 9px 10px;color:var(--muted)}
+.tl li::before{content:"";position:absolute;left:-18px;top:6px;width:7px;height:7px;background:var(--line2);border-radius:2px}
+.tl li.on::before{background:var(--accent)}
+.tl li b{color:var(--ink);font-weight:500}
+.tl .when{font:500 11px var(--fm);color:var(--dim);display:block}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{border-radius:10px;padding:9px 13px;border:1px solid var(--line2);background:var(--panel2);font-weight:600;font-size:13.5px}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:#1A1206;border-color:var(--accent)}
+.btn.pri:hover{background:var(--accent2)}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:200px}
+.col h4{margin:0 0 4px;font:700 15px var(--fd);display:flex;justify-content:space-between}
+.col h4 span{font:500 12px var(--fm);color:var(--dim)}
+.col p{margin:0 0 10px;font-size:12px;color:var(--dim)}
+.qc{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px;cursor:pointer}
+.qc:hover{border-color:var(--accent)}
+.qc .r1{display:flex;justify-content:space-between;font-weight:600}
+.qc .r2{color:var(--muted);font-size:12.5px;margin-top:2px}
+.qc .r3{font:500 11px var(--fm);color:var(--accent2);margin-top:6px}
+.auto{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:14px;font-size:13.5px;color:var(--muted)}
+.auto b{color:var(--ink)}
+.step{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line2);font-size:12.5px}
+
+/* inbox */
+.ib{display:grid;grid-template-columns:340px 1fr;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);min-height:520px}
+.il{border-right:1px solid var(--line);overflow:auto}
+.it{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;display:grid;grid-template-columns:30px 1fr;gap:10px}
+.it:hover,.it.on{background:var(--panel2)}
+.ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:600 12px var(--fm);color:#0A1322}
+.it .n1{display:flex;justify-content:space-between;font-weight:600;font-size:13.5px}
+.it .n1 span{font:500 11px var(--fm);color:var(--dim);font-weight:400}
+.it .n2{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .tag{font:500 10.5px var(--fm);color:var(--accent2)}
+.iv{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.iv h3{margin:0;font:700 19px var(--fd)}
+.iv .ctx{font-size:12.5px;color:var(--muted)}
+.msg{max-width:78%;padding:10px 13px;border-radius:14px;font-size:14px}
+.msg .w{display:block;font:500 10.5px var(--fm);color:var(--dim);margin-top:4px}
+.msg.in{background:var(--panel2);border:1px solid var(--line2);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.out{background:rgba(232,164,58,.14);border:1px solid rgba(232,164,58,.35);align-self:flex-end;border-bottom-right-radius:4px}
+.msg.sys{align-self:center;background:none;border:1px dashed var(--line2);color:var(--muted);font-size:12.5px;text-align:center}
+.ai{font:500 10.5px var(--fm);color:var(--accent);letter-spacing:.05em;text-transform:uppercase}
+
+/* dashboard */
+.dg{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.fun{display:flex;flex-direction:column;gap:9px}
+.fr{display:grid;grid-template-columns:170px 1fr 60px;gap:10px;align-items:center;font-size:13.5px}
+.fr .bar{height:22px;border-radius:6px;background:var(--panel2);overflow:hidden}
+.fr .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.fr .n{font:500 12.5px var(--fm);text-align:right}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
+.cmp th,.cmp td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{font:500 11px var(--fm);text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+.cmp td:first-child{color:var(--muted);width:34%}
+.yes{color:var(--good)}.part{color:var(--accent2)}
+
+.foot{margin:34px 0 40px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--panel2);border:1px solid var(--accent);color:var(--ink);padding:12px 16px;border-radius:12px;font-size:14px;max-width:min(560px,92vw);transition:.3s;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* print report */
+#print{display:none}
+@media (max-width:1080px){.bl{grid-template-columns:1fr}.sp{position:static}.kpis{grid-template-columns:repeat(3,1fr)}.dg{grid-template-columns:1fr}.intro{grid-template-columns:1fr}}
+@media (max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}.ib{grid-template-columns:1fr}.il{max-height:280px;border-right:0;border-bottom:1px solid var(--line)}.prod{display:none}.fr{grid-template-columns:120px 1fr 50px}.mini{grid-template-columns:1fr}}
+@media print{
+  @page{size:letter;margin:14mm}
+  html,body{background:#fff;color:#111}
+  #app,.top,.toast{display:none!important}
+  #print{display:block;font:11pt/1.4 var(--fb);color:#111}
+  #print h1{font:700 22pt var(--fd);margin:0 0 4pt}
+  #print h2{font:700 14pt var(--fd);margin:16pt 0 6pt;border-bottom:1.5pt solid #E8A43A;padding-bottom:3pt}
+  #print .pk{display:grid;grid-template-columns:repeat(4,1fr);gap:6pt;margin:10pt 0}
+  #print .pk div{border:1pt solid #ccc;border-radius:4pt;padding:6pt}
+  #print .pk b{display:block;font:700 16pt var(--fd)}
+  #print table{width:100%;border-collapse:collapse;font-size:9pt}
+  #print th,#print td{border-bottom:.5pt solid #ccc;padding:4pt 3pt;text-align:left;vertical-align:top}
+  #print th{background:#f3f3f3}
+  #print .pp{display:flex;gap:3pt}
+  #print .pp svg{width:54px;height:40px;border-radius:2pt}
+  #print .pg{page-break-before:always}
+  #print .fp{display:grid;grid-template-columns:repeat(20,1fr);gap:1.5pt;margin-top:6pt}
+  #print .fp i{height:9pt;border-radius:1pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print .lg{font-size:8.5pt;color:#555;margin-top:4pt}
+  #print .note{font-size:9pt;color:#555}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#" aria-label="DSF Consult"><span class="dsf">DSF</span><i class="dot"></i><i class="lb"></i><span class="cs">CONSULT</span></a>
+    <span class="prod"><b>Business OS</b> · Building programs</span>
+    <span class="spacer"></span>
+    <select class="bsel" id="bsel" aria-label="Choose a building"></select>
+    <span class="badge">Demo · sample data</span>
+  </div>
+</header>
+
+<div id="app">
+<div class="wrap">
+  <section class="intro">
+    <div>
+      <h1>One report for the whole building.<br><i>Every suite, every photo, every quote followed up.</i></h1>
+      <p>A working demo prepared for GTS Services. The building, suites, owners, photos and prices are made up, so you can click around freely. Nothing here is sent anywhere.</p>
+    </div>
+    <div class="howto"><b>Try this in 60 seconds</b>
+      <ol>
+        <li>Tap any square on the building map to open that suite.</li>
+        <li>Click <b>Download building report</b> to see the full PDF for the building.</li>
+        <li>Open <b>Owner follow-ups</b> and <b>Inbox</b> to see what happens after the report.</li>
+      </ol>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-t="report">Building report</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="follow">Owner follow-ups <span class="n" id="nFollow"></span></button>
+    <button class="tab" role="tab" aria-selected="false" data-t="inbox">Inbox <span class="n">6</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-t="dash">Dashboard</button>
+  </nav>
+
+  <!-- REPORT -->
+  <section data-p="report">
+    <div class="kpis" id="kpis"></div>
+    <div class="bl">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
+          <div><h2 id="bname"></h2><p class="sub" id="bsub"></p></div>
+          <button class="btn pri" id="dl">Download building report (PDF)</button>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="gridwrap"><div class="grid" id="grid"></div></div>
+        <p class="gridnote">Each square is one suite. Floors run top to bottom, suites 01 to 20 left to right. Tap a filter to see only those suites.</p>
+      </div>
+      <aside class="card sp" id="sp"><div class="empty"><b>Pick a suite</b>Tap any square on the building map to see its equipment, inspection photos, findings, quote and follow-up history.</div></aside>
+    </div>
+  </section>
+
+  <!-- FOLLOW -->
+  <section data-p="follow" hidden>
+    <div class="card" style="margin-bottom:16px">
+      <h2>Every suite quote is followed up until the owner books</h2>
+      <p class="sub">When a deficiency report goes out, each owner gets their own suite quote by email and text with a link to accept, pay a deposit and book. Reminders stop the moment they book.</p>
+      <div class="auto"><span class="step">Report approved by property manager</span>→<span class="step">Owner quote sent · email + text</span>→<span class="step">Reminder day 3</span>→<span class="step">Reminder day 7</span>→<span class="step">Call task for your office day 10</span></div>
+    </div>
+    <div class="pipe" id="pipe"></div>
+  </section>
+
+  <!-- INBOX -->
+  <section data-p="inbox" hidden>
+    <div class="ib"><div class="il" id="il"></div><div class="iv" id="iv"></div></div>
+  </section>
+
+  <!-- DASH -->
+  <section data-p="dash" hidden>
+    <div class="dg">
+      <div class="card"><h2>Building program funnel</h2><p class="sub" id="fsub"></p><div class="fun" id="fun"></div></div>
+      <div class="card"><h2>This week</h2><p class="sub">Across all buildings in the demo.</p><div class="mini" id="mini"></div></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h2>How this fits with Jobber</h2>
+      <p class="sub">You don't have to drop Jobber. The building layer can sit on top of it, or replace it later if that makes more sense.</p>
+      <table class="cmp">
+        <tr><th></th><th>Jobber today</th><th>With the DSF building layer</th></tr>
+        <tr><td>How work is organized</td><td>By client and property. One client holds up to 100 properties.</td><td class="yes">By building, then floor, then suite. A 700-suite building is one program.</td></tr>
+        <tr><td>Photos</td><td>Attached to quotes, jobs and visits.</td><td class="yes">Attached to the suite, so every inspection's photos stay with that unit.</td></tr>
+        <tr><td>Building-wide report</td><td class="part">Built by hand from separate jobs.</td><td class="yes">One PDF for the whole building, ready for the property manager and board.</td></tr>
+        <tr><td>Owner quotes and follow-up</td><td>Quotes and reminders per client.</td><td class="yes">One quote per suite owner, sent together, followed up until they book.</td></tr>
+        <tr><td>Missed calls and messages</td><td class="part">Add-on AI receptionist.</td><td class="yes">One inbox for calls, texts, emails and web forms, with a text back in 60 seconds.</td></tr>
+        <tr><td>Scheduling and invoicing</td><td class="yes">Strong. Keep using it.</td><td>Booked suites can be sent to Jobber as jobs, so your crews keep their app.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Demo prepared for GTS Services by DSF Consult · growth.dsfconsult.co</span>
+    <span>Sample data only. Building, suites, owners, photos and prices are fictional.</span>
+  </footer>
+</div>
+</div>
+
+<div id="print"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+
+const STATUS={
+  ni:{l:'Not inspected yet',c:'#2A3A55'}, pass:{l:'Passed',c:'#2E6B53'}, def:{l:'Needs work · quote ready',c:'#E36A5C'},
+  sent:{l:'Quote sent to owner',c:'#E8A43A'}, view:{l:'Owner viewed quote',c:'#F3B95E'}, acc:{l:'Accepted',c:'#A98BE8'},
+  book:{l:'Booked',c:'#6BA3E8'}, done:{l:'Work completed',c:'#4CB782'}
+};
+const ORDER=['ni','pass','def','sent','view','acc','book','done'];
+const BUILDINGS=[
+  {id:'hp',name:'Harbour Point Residences',addr:'Sample building · Etobicoke',pm:'Sample Property Management Inc.',floors:35,per:20,seed:7,mix:{ni:48,pass:488,def:20,sent:45,view:28,acc:32,book:12,done:27},program:'Fan coil inspection and repair program'},
+  {id:'mc',name:'Maple Crest Condominiums',addr:'Sample building · North York',pm:'Sample Residential Management',floors:12,per:20,seed:19,mix:{ni:6,pass:171,def:8,sent:14,view:9,acc:11,book:6,done:15},program:'Heat pump inspection program'},
+  {id:'lt',name:'Lakeshore Tower II',addr:'Sample building · Mississauga',pm:'Sample Condo Services Ltd.',floors:20,per:20,seed:31,mix:{ni:120,pass:206,def:22,sent:20,view:9,acc:12,book:5,done:6},program:'In-suite HVAC maintenance program'}
+];
+const ITEMS={
+  coil:{f:'Coil fins clogged with dust, airflow reduced',q:['Coil and filter deep clean',189],ph:'coil',sev:'m'},
+  pan:{f:'Drain pan corroded, standing water',q:['Drain pan clean and anti-microbial treatment',240],ph:'pan',sev:'h'},
+  valve:{f:'Control valve sticking, unit not heating',q:['Control valve replacement',480],ph:'valve',sev:'h'},
+  motor:{f:'Fan motor noisy, bearings worn',q:['Fan motor replacement',650],ph:'motor',sev:'m'},
+  filter:{f:'Filter overdue, heavily loaded',q:['Filter replacement (12 months supply)',89],ph:'filter',sev:'l'},
+  unit:{f:'Unit at end of life, leaking at coil',q:['Fan coil replacement, supply and install',4350],ph:'leak',sev:'h'},
+  dryer:{f:'Dryer exhaust lint buildup, fire risk',q:['Dryer exhaust duct cleaning',149],ph:'dryer',sev:'h'}
+};
+const TECHS=['Tech A. M.','Tech J. R.','Tech S. K.','Tech D. P.'];
+const OWN=['A. Chen','R. Patel','M. Haddad','S. Okafor','L. Moreau','K. Singh','T. Nguyen','J. Silva','P. Romano','D. Kowalski','N. Ahmed','E. Fraser','H. Park','B. Ortiz','G. Mensah','C. Ivanova'];
+
+let B=BUILDINGS[0], suites=[], filter=null, selected=null;
+
+function build(b){
+  const r=rng(b.seed), total=b.floors*b.per, pool=[];
+  ORDER.forEach(k=>{for(let i=0;i<b.mix[k];i++)pool.push(k)});
+  while(pool.length<total)pool.push('pass');
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  const out=[];let n=0;
+  for(let f=b.floors+1;f>=2;f--)for(let u=1;u<=b.per;u++){
+    const st=pool[n++], keys=Object.keys(ITEMS), finds=[];
+    if(!['ni','pass'].includes(st)){
+      const big=r()<.22; if(big)finds.push('unit');
+      const cand=keys.filter(c=>c!=='unit'&&!(big&&['coil','motor','valve','pan'].includes(c)));
+      for(let i=cand.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[cand[i],cand[j]]=[cand[j],cand[i]]}
+      const k=big?Math.floor(r()*2):1+Math.floor(r()*3); finds.push(...cand.slice(0,k));
+    } else if(st==='pass'&&r()<.35){finds.push('filter')}
+    const day=1+Math.floor(r()*26);
+    out.push({id:`${f}${String(u).padStart(2,'0')}`,floor:f,u,st,finds,owner:OWN[Math.floor(r()*OWN.length)],tech:TECHS[Math.floor(r()*TECHS.length)],day,year:2004+Math.floor(r()*12),views:1+Math.floor(r()*3)});
+  }
+  return out;
+}
+const money=n=>'$'+n.toLocaleString('en-CA');
+const qTotal=s=>s.finds.filter(k=>s.st!=='pass').reduce((a,k)=>a+ITEMS[k].q[1],0);
+const count=k=>suites.filter(s=>s.st===k).length;
+
+/* ---------- photo illustrations ---------- */
+function photo(kind,seed){
+  const r=rng(seed), W=120, H=90;
+  let g='';
+  const bg=`<defs><linearGradient id="g${seed}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2f36"/><stop offset="1" stop-color="#15181d"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#g${seed})"/>`;
+  if(kind==='coil'){for(let x=8;x<112;x+=4)g+=`<line x1="${x}" y1="12" x2="${x}" y2="78" stroke="#8a8f98" stroke-width="1.4"/>`;for(let i=0;i<70;i++)g+=`<circle cx="${8+r()*104}" cy="${12+r()*66}" r="${.8+r()*2.2}" fill="#b9ab90" opacity=".75"/>`;}
+  if(kind==='pan'){g+=`<rect x="10" y="30" width="100" height="44" rx="4" fill="#5d6168"/><rect x="14" y="40" width="92" height="28" rx="3" fill="#3d4f5c"/>`;for(let i=0;i<26;i++)g+=`<circle cx="${14+r()*92}" cy="${34+r()*36}" r="${1+r()*4}" fill="#8b4a25" opacity=".85"/>`;g+=`<ellipse cx="60" cy="56" rx="30" ry="6" fill="#7fa3b8" opacity=".35"/>`;}
+  if(kind==='valve'){g+=`<rect x="0" y="40" width="120" height="12" fill="#a06b3c"/><rect x="48" y="26" width="24" height="40" rx="3" fill="#b88a3a"/><circle cx="60" cy="20" r="10" fill="#3c62a8"/><rect x="56" y="10" width="8" height="12" fill="#2a477d"/><circle cx="68" cy="60" r="4" fill="#5d2f1c"/>`;}
+  if(kind==='motor'){g+=`<circle cx="60" cy="46" r="30" fill="#4a4f57"/><circle cx="60" cy="46" r="22" fill="#2e3238"/>`;for(let a=0;a<8;a++){const t=a*Math.PI/4;g+=`<line x1="60" y1="46" x2="${60+20*Math.cos(t)}" y2="${46+20*Math.sin(t)}" stroke="#7d838c" stroke-width="5"/>`}g+=`<circle cx="60" cy="46" r="5" fill="#b0b5bd"/><circle cx="86" cy="24" r="3" fill="#E36A5C"/>`;}
+  if(kind==='filter'){g+=`<rect x="14" y="10" width="92" height="70" fill="#9a9583"/>`;for(let x=18;x<104;x+=6)g+=`<line x1="${x}" y1="12" x2="${x}" y2="78" stroke="#7c7766" stroke-width="2"/>`;for(let i=0;i<90;i++)g+=`<circle cx="${14+r()*92}" cy="${10+r()*70}" r="${.6+r()*1.8}" fill="#56524a" opacity=".7"/>`;}
+  if(kind==='leak'){g+=`<rect x="12" y="8" width="96" height="60" rx="3" fill="#6b7078"/>`;for(let x=16;x<104;x+=4)g+=`<line x1="${x}" y1="12" x2="${x}" y2="64" stroke="#8d929a" stroke-width="1"/>`;g+=`<path d="M40 64 q2 10 0 18 M70 64 q3 8 -1 16" stroke="#7fb0d0" stroke-width="3" fill="none"/><ellipse cx="56" cy="84" rx="34" ry="5" fill="#7fb0d0" opacity=".45"/><rect x="30" y="20" width="22" height="14" fill="#8b4a25" opacity=".7"/>`;}
+  if(kind==='dryer'){g+=`<circle cx="60" cy="45" r="32" fill="#8a8f98"/><circle cx="60" cy="45" r="26" fill="#2a2d33"/>`;for(let i=0;i<60;i++){const t=r()*Math.PI*2,d=r()*24;g+=`<circle cx="${60+d*Math.cos(t)}" cy="${45+d*Math.sin(t)}" r="${1+r()*3}" fill="#cfc8bb" opacity=".8"/>`}}
+  const stamp=`<rect x="4" y="${H-14}" width="64" height="11" rx="2" fill="rgba(0,0,0,.55)"/><text x="8" y="${H-5.5}" font-family="monospace" font-size="7.5" fill="#EEF0F3">IMG_${String(seed%9000+1000)}.jpg</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Illustration standing in for an inspection photo">${bg}${g}${stamp}</svg>`;
+}
+
+/* ---------- render ---------- */
+function kpis(){
+  const t=suites.length, ins=t-count('ni'), need=['def','sent','view','acc','book','done'].reduce((a,k)=>a+count(k),0),
+        acc=count('acc')+count('book')+count('done'), val=suites.filter(s=>['acc','book','done'].includes(s.st)).reduce((a,s)=>a+qTotal(s),0);
+  const K=[['Suites',t,B.floors+' floors'],['Inspected',ins,Math.round(ins/t*100)+'% complete'],['Need work',need,'quotes created'],['Quotes accepted',acc,Math.round(acc/need*100)+'% of quotes'],['Work completed',count('done'),count('book')+' booked next'],['Accepted value',money(val),'sample prices']];
+  $('#kpis').innerHTML=K.map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
+}
+function legend(){
+  $('#legend').innerHTML=ORDER.map(k=>`<button class="chip${filter===k?' on':''}" data-f="${k}"><i style="background:${STATUS[k].c}"></i>${STATUS[k].l}<span class="c">${count(k)}</span></button>`).join('')+(filter?`<button class="chip" data-f="">Show all</button>`:'');
+  $$('#legend .chip').forEach(c=>c.onclick=()=>{filter=c.dataset.f||null;legend();grid()});
+}
+function grid(){
+  let h='<span></span>';for(let u=1;u<=B.per;u++)h+=`<span class="colh">${String(u).padStart(2,'0')}</span>`;
+  let f=null;
+  suites.forEach(s=>{
+    if(s.floor!==f){f=s.floor;h+=`<span class="fl">${f}</span>`}
+    h+=`<button class="su s-${s.st}${filter&&filter!==s.st?' dim':''}${selected&&selected.id===s.id?' sel':''}" data-id="${s.id}" title="Suite ${s.id} · ${STATUS[s.st].l}" aria-label="Suite ${s.id}, ${STATUS[s.st].l}"></button>`;
+  });
+  $('#grid').innerHTML=h;
+  $$('#grid .su').forEach(b=>b.onclick=()=>openSuite(b.dataset.id));
+}
+function timeline(s){
+  const d=s.day, m='Jan';
+  const steps=[['ni',`Inspection scheduled with building program`,`${m} ${d+2}`]];
+  const all=[
+    ['pass','Inspected',`Nov ${d}`,`${s.tech} · photos uploaded from phone`],
+    ['def','Report approved by property manager',`Nov ${Math.min(d+2,30)}`,'Suite added to building report'],
+    ['sent','Quote sent to owner',`Nov ${Math.min(d+3,30)}`,'Email + text with accept link'],
+    ['view','Owner opened quote',`Dec ${Math.min(d%9+1,28)}`,`Viewed ${s.views} time${s.views>1?'s':''} · reminder day 3 sent`],
+    ['acc','Owner accepted and paid deposit',`Dec ${Math.min(d%9+3,28)}`,'Deposit 25% by card'],
+    ['book','Visit booked',`Jan ${Math.min(d%20+6,28)}`,'9:00 to 11:00 · sent to Jobber as a job'],
+    ['done','Work completed',`Dec ${Math.min(d%9+6,28)}`,'Completion photos added · balance invoiced']
+  ];
+  if(s.st==='ni')return steps.map(x=>`<li><b>${x[1]}</b><span class="when">${x[2]}</span></li>`).join('');
+  const idx=ORDER.indexOf(s.st);
+  return all.filter(x=>s.st==='pass'?x[0]==='pass':(x[0]==='pass'||ORDER.indexOf(x[0])<=idx&&x[0]!=='book'||(x[0]==='book'&&['book','done'].includes(s.st)))).filter(x=>!(x[0]==='book'&&s.st==='done')).map((x,i,a)=>`<li class="${i===a.length-1?'on':''}"><b>${x[1]}</b> · ${x[3]}<span class="when">${x[2]}</span></li>`).join('');
+}
+function openSuite(id){
+  const s=suites.find(x=>x.id===id); selected=s; grid();
+  const st=STATUS[s.st], seedBase=parseInt(s.id,10)*7+B.seed;
+  const photos=s.st==='ni'?'':`<div class="sec">Inspection photos</div><div class="photos">${(s.finds.length?s.finds:['coil','filter']).slice(0,3).map((k,i)=>`<div class="ph">${photo(ITEMS[k].ph,seedBase+i)}<span>${ITEMS[k].f.split(',')[0]}</span></div>`).join('')}${s.finds.length<3&&s.st!=='ni'?`<div class="ph">${photo('coil',seedBase+9)}<span>Unit overview</span></div>`:''}</div>`;
+  const sevC={h:'var(--bad)',m:'var(--accent)',l:'var(--info)'};
+  const finds=s.st==='ni'?'<p style="color:var(--muted);font-size:13.5px">Not inspected yet. The owner gets an automatic text the day before the technician arrives.</p>':
+    s.st==='pass'&&!s.finds.length?'<p style="color:var(--muted);font-size:13.5px">No deficiencies. Unit passed inspection.</p>':
+    `<ul class="finds">${s.finds.map(k=>`<li><i class="sev" style="background:${sevC[ITEMS[k].sev]}"></i>${ITEMS[k].f}</li>`).join('')}</ul>`;
+  const quote=['ni','pass'].includes(s.st)?'':`<div class="sec">Owner quote</div><table class="qt">${s.finds.map(k=>`<tr><td>${ITEMS[k].q[0]}</td><td>${money(ITEMS[k].q[1])}</td></tr>`).join('')}<tr class="t"><td>Total before tax</td><td>${money(qTotal(s))}</td></tr></table>`;
+  const act=s.st==='ni'?['Schedule inspection','Text owner a reminder']:s.st==='pass'?['Add to next maintenance visit','Send pass certificate']:
+    s.st==='def'?['Send quote to owner','Send to property manager']:['sent','view'].includes(s.st)?['Text a reminder now','Call task for office']:
+    s.st==='acc'?['Book the visit','Send to Jobber']:s.st==='book'?['Text owner the visit window','Open job']:['Send completion report','Ask for a Google review'];
+  $('#sp').innerHTML=`<div class="sh"><div><h3>Suite ${s.id}</h3><div class="mono" style="color:var(--dim);margin-top:5px">${B.name} · Floor ${s.floor}</div></div><span class="st" style="background:${st.c}">${st.l}</span></div>
+  <div class="meta"><div>Owner<b>${s.owner} (sample)</b></div><div>Contact<b>Email + mobile on file</b></div><div>Equipment<b>Vertical fan coil, ${s.year}</b></div><div>${s.st==='ni'?'Visit':'Inspected by'}<b>${s.st==='ni'?'Not yet':s.tech}</b></div></div>
+  ${photos}<div class="sec">Findings</div>${finds}${quote}<div class="sec">History</div><ul class="tl">${timeline(s)}</ul>
+  <div class="acts"><button class="btn pri" data-a="${act[0]}">${act[0]}</button><button class="btn" data-a="${act[1]}">${act[1]}</button></div>`;
+  $$('#sp .acts .btn').forEach(b=>b.onclick=()=>toast(`Demo: in the live system, "${b.dataset.a}" happens here for suite ${s.id}. Nothing is sent from this demo.`));
+  if(innerWidth<1080)$('#sp').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function pipe(){
+  const cols=[['def','Ready to send','Report approved, owner not contacted yet'],['sent','Sent','Waiting for the owner to open it'],['view','Viewed','Opened, not accepted yet'],['acc','Accepted','Deposit paid, needs a visit booked'],['book','Booked','Visit on the calendar']];
+  $('#nFollow').textContent=cols.reduce((a,c)=>a+count(c[0]),0);
+  $('#pipe').innerHTML=cols.map(([k,t,d])=>{const list=suites.filter(s=>s.st===k);return `<div class="col"><h4>${t}<span>${list.length}</span></h4><p>${d}</p>${list.slice(0,6).map(s=>`<div class="qc" data-id="${s.id}"><div class="r1"><span>Suite ${s.id}</span><span class="mono">${money(qTotal(s))}</span></div><div class="r2">${s.owner} · ${ITEMS[s.finds[0]].q[0]}</div><div class="r3">${k==='def'?'Send with building batch':k==='sent'?'Reminder day 3 queued':k==='view'?'Reminder day 7 queued':k==='acc'?'Offer 3 visit times':'Text reminder day before'}</div></div>`).join('')}${list.length>6?`<div class="mono" style="color:var(--dim);padding:4px 2px">+ ${list.length-6} more</div>`:''}</div>`}).join('');
+  $$('.qc').forEach(c=>c.onclick=()=>{show('report');openSuite(c.dataset.id)});
+}
+const CONV=[
+  {who:'Missed call · Suite 1412 owner',ch:'CALL',c:'#E36A5C',t:'7:42 pm',tag:'Booked by text',sum:'Missed call, texted back in 40 seconds',ctx:'After hours. Nobody at the office.',m:[['sys','Missed call from (647) 555-0142 · 7:42 pm'],['out','Hi, this is GTS Services. Sorry we missed your call. Is this about your fan coil? Reply here and we will sort it out tonight.','Auto text · 7:42 pm'],['in','Yes, no heat in my bedroom since yesterday. Suite 1412 at Harbour Point.','7:44 pm'],['out','Thanks. Suite 1412 has an open quote for a control valve replacement from the building inspection. I can book the visit now. Does Tuesday 9 to 11 or Wednesday 1 to 3 work?','AI receptionist · 7:44 pm'],['in','Tuesday works','7:46 pm'],['out','Booked for Tuesday 9 to 11. You will get a reminder the day before. Your deposit link is here.','AI receptionist · 7:46 pm'],['sys','Suite 1412 moved to Booked · sent to Jobber as a job']]},
+  {who:'Property manager · Harbour Point',ch:'MAIL',c:'#6BA3E8',t:'10:05 am',tag:'Reply drafted',sum:'Can you send the deficiency summary for floors 20 to 25?',ctx:'Email to service@ · matched to Harbour Point building program',m:[['in','Hi, the board meets Thursday. Can you send the deficiency summary for floors 20 to 25, with photos, and how many owners have accepted so far?','10:05 am'],['out','Hi, attached is the report for floors 20 to 25: 26 suites need work, 11 owners have accepted and 4 visits are booked. Photos are included for every suite. The full building report is linked below if the board wants everything.','Draft for your approval'],['sys','Report generated from the building map · 1 click to send']]},
+  {who:'Suite 2207 owner',ch:'TEXT',c:'#E8A43A',t:'Yesterday',tag:'Needs you',sum:'Is the $4,350 quote negotiable? Can I pay over time?',ctx:'Reply to owner quote link',m:[['in','Is the $4,350 quote for the fan coil negotiable? Can I pay over time?','Yesterday 6:18 pm'],['out','Thanks for asking. We offer financing and rent-to-own on replacements. I have flagged this for our office to call you tomorrow morning with the options.','AI receptionist · 6:18 pm'],['sys','Call task created for the office · 9:00 am']]},
+  {who:'Website form · new building',ch:'WEB',c:'#4CB782',t:'Mon',tag:'New lead',sum:'Board president, 312-suite condo, wants a fan coil program quote',ctx:'Form on gtsservices.ca · routed to sales pipeline',m:[['in','I am the board president of a 312-suite condo in Markham. Our fan coils are 18 years old. Can you quote a building inspection program?','Mon 2:10 pm'],['out','Thank you. We run building programs with a report for every suite, photos and owner quotes. Could you share your property manager contact and a good time for a site walk this week?','Auto reply · 2:11 pm'],['sys','New building lead · site walk task created']]},
+  {who:'Suite 905 owner',ch:'TEXT',c:'#E8A43A',t:'Sun',tag:'Resolved',sum:'Confirmed access for Monday inspection',ctx:'Inspection reminder reply',m:[['out','Reminder: GTS Services will inspect your in-suite HVAC tomorrow between 9 and 1. Reply YES to confirm or CHANGE to pick another day.','Auto · Sun 5:00 pm'],['in','YES. Key is with the concierge.','Sun 5:22 pm'],['sys','Note added to suite 905: key with concierge']]},
+  {who:'Missed call · unknown number',ch:'CALL',c:'#E36A5C',t:'Sat',tag:'Booked',sum:'Dryer duct cleaning request, booked for Thursday',ctx:'Saturday, office closed',m:[['sys','Missed call · Sat 11:20 am'],['out','Hi, this is GTS Services. Sorry we missed you. How can we help?','Auto text · 11:20 am'],['in','Need my dryer vent cleaned, condo in Scarborough','11:31 am'],['out','We can do Thursday 10 to 12. Price is $149. Want me to book it?','AI receptionist · 11:31 am'],['in','Yes please','11:33 am'],['sys','Booked Thursday 10 to 12 · sent to Jobber as a job']]}
+];
+function inbox(i){
+  $('#il').innerHTML=CONV.map((c,j)=>`<div class="it${j===i?' on':''}" data-i="${j}"><span class="ico" style="background:${c.c}">${c.ch.slice(0,2)}</span><div><div class="n1">${c.who}<span>${c.t}</span></div><div class="n2">${c.sum}</div><div class="tag">${c.tag}</div></div></div>`).join('');
+  $$('.it').forEach(e=>e.onclick=()=>inbox(+e.dataset.i));
+  const c=CONV[i];
+  $('#iv').innerHTML=`<h3>${c.who}</h3><div class="ctx">${c.ctx}</div>${c.m.map(m=>m[0]==='sys'?`<div class="msg sys">${m[1]}</div>`:`<div class="msg ${m[0]}">${m[0]==='out'&&/AI|Auto|Draft/.test(m[2])?`<div class="ai">${/Draft/.test(m[2])?'Draft · approve to send':'Sent automatically'}</div>`:''}${m[1]}<span class="w">${m[2]}</span></div>`).join('')}`;
+}
+function dash(){
+  const need=['def','sent','view','acc','book','done'].reduce((a,k)=>a+count(k),0), t=suites.length;
+  const F=[['Suites',t],['Inspected',t-count('ni')],['Need work',need],['Quote sent to owner',need-count('def')],['Owner opened quote',need-count('def')-count('sent')],['Accepted',count('acc')+count('book')+count('done')],['Completed',count('done')]];
+  $('#fsub').textContent=B.name+' · '+B.program;
+  $('#fun').innerHTML=F.map(f=>`<div class="fr"><span>${f[0]}</span><div class="bar"><i style="width:${Math.max(2,f[1]/t*100)}%"></i></div><span class="n">${f[1]}</span></div>`).join('');
+  const M=[['Missed calls answered by text','23','avg 41 seconds'],['Owner quotes accepted','17','$38,940 sample value'],['Visits booked','29','12 sent to Jobber today'],['Hours saved on follow-up','14','estimate, sample']];
+  $('#mini').innerHTML=M.map(m=>`<div class="kpi"><div class="l">${m[0]}</div><div class="v">${m[1]}</div><div class="s">${m[2]}</div></div>`).join('');
+}
+function report(){
+  const need=suites.filter(s=>!['ni','pass'].includes(s.st)), t=suites.length;
+  const rows=need.map(s=>`<tr><td><b>${s.id}</b></td><td>${s.floor}</td><td>${s.finds.map(k=>ITEMS[k].f).join('; ')}</td><td><div class="pp">${s.finds.slice(0,2).map((k,i)=>photo(ITEMS[k].ph,parseInt(s.id,10)*7+B.seed+i)).join('')}</div></td><td>${money(qTotal(s))}</td><td>${STATUS[s.st].l}</td></tr>`).join('');
+  const fp=suites.map(s=>`<i style="background:${STATUS[s.st].c}"></i>`).join('');
+  $('#print').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h1>${B.name}</h1><div>${B.program} · ${B.addr}</div><div>Prepared for ${B.pm} and the Board of Directors</div></div><div style="text-align:right;font-size:9pt">GTS Services<br>Report date: Dec 8, 2026<br><b>SAMPLE REPORT · FICTIONAL DATA</b></div></div>
+  <div class="pk"><div><b>${t}</b>Suites in program</div><div><b>${t-count('ni')}</b>Inspected</div><div><b>${need.length}</b>Need work</div><div><b>${count('acc')+count('book')+count('done')}</b>Owners accepted</div></div>
+  <h2>Building at a glance</h2><div class="fp">${fp}</div><div class="lg">${ORDER.map(k=>`<span style="display:inline-block;width:8pt;height:8pt;background:${STATUS[k].c};-webkit-print-color-adjust:exact;print-color-adjust:exact"></span> ${STATUS[k].l}`).join(' &nbsp; ')}</div>
+  <p class="note">Each owner has received an individual quote for their suite by email and text. Follow-up reminders continue until the visit is booked.</p>
+  <h2 class="pg">Suites needing work (${need.length})</h2><table><tr><th>Suite</th><th>Floor</th><th>Findings</th><th>Photos</th><th>Quote</th><th>Status</th></tr>${rows}</table>
+  <h2>Not yet inspected (${count('ni')})</h2><p class="note">${suites.filter(s=>s.st==='ni').map(s=>s.id).join(', ')}</p>`;
+}
+function load(id){
+  B=BUILDINGS.find(b=>b.id===id); suites=build(B); filter=null; selected=null;
+  $('#bname').textContent=B.name; $('#bsub').textContent=`${B.program} · ${B.addr} · ${B.floors*B.per} suites`;
+  $('#sp').innerHTML='<div class="empty"><b>Pick a suite</b>Tap any square on the building map to see its equipment, inspection photos, findings, quote and follow-up history.</div>';
+  kpis();legend();grid();pipe();inbox(0);dash();
+}
+function show(t){$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$$('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t)}
+$$('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));
+$('#bsel').innerHTML=BUILDINGS.map(b=>`<option value="${b.id}">${b.name} · ${b.floors*b.per} suites</option>`).join('');
+$('#bsel').onchange=e=>load(e.target.value);
+$('#dl').onclick=()=>{report();setTimeout(()=>print(),60)};
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3800)}
+load('hp');
+})();
+</script>
+</body>
+</html>
