@@ -318,6 +318,25 @@ table.t tr.hl td{background:#FFFBF2}
   #print .lg i{display:inline-block;width:7pt;height:7pt;margin:0 3pt 0 8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #print .note{font-size:9pt;color:#555}
 }
+
+.rp{display:grid;grid-template-columns:260px 1fr 300px;gap:16px;align-items:start}
+.rsteps{list-style:none;margin:0;padding:8px}.rsteps li{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;cursor:pointer;font-size:13px;color:var(--muted)}
+.rsteps li b{display:block;color:var(--ink);font-size:13.5px}.rsteps li.on{background:#F4F1EA}.rsteps li .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;background:#E9EDF2;color:var(--muted)}
+.rsteps li.done .n{background:var(--green);color:#fff}.rsteps li.on .n{background:var(--accent);color:#1A1206}
+.rstage{padding:22px;min-height:420px}.rstage h3{margin:0 0 4px;font-size:19px}.rstage .sub{color:var(--muted);margin:0 0 16px;font-size:13.5px}
+.rrow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}.rrow span:first-child{color:var(--muted)}
+.bub{max-width:80%;padding:10px 13px;border-radius:14px;font-size:13.5px;margin:6px 0}.bub.in{background:#EEF1F5}.bub.out{background:var(--ink);color:#fff;margin-left:auto}
+.rlog{padding:14px;font-size:12.5px}.rlog div{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}.rlog i{font-style:normal;color:var(--green);font-weight:700}
+.chk{display:flex;gap:8px;align-items:center;padding:7px 0;font-size:13.5px}.chk span{width:18px;height:18px;border-radius:5px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:11px}.chk.x span{background:var(--accent);color:#1A1206}
+.phs{display:flex;gap:8px;margin:12px 0}.phs img{width:96px;height:72px;object-fit:cover;border-radius:8px}
+.paybox{position:fixed;inset:0;background:rgba(20,32,47,.45);z-index:60;display:none;place-items:center}.paybox.on{display:grid}
+.pay{background:#fff;border-radius:18px;width:380px;max-width:92vw;box-shadow:0 30px 80px rgba(0,0,0,.3);overflow:hidden}
+.pay .payh{background:var(--ink);color:#fff;padding:18px 20px}.pay .payh b{font-size:15px}.pay .payh div{font-size:12px;opacity:.75}
+.pay .pb{padding:18px 20px}.pay .amt{font-size:30px;font-weight:800;margin:4px 0 14px}
+.pay .fld{border:1px solid var(--line2);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:14px;color:var(--ink);background:#FAFBFC}.pay .fld small{display:block;color:var(--muted);font-size:11px}
+.pay .note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
+.pay .okk{text-align:center;padding:26px 20px}.pay .okk .c{width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:28px;margin:0 auto 10px}
+@media(max-width:1100px){.rp{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -334,6 +353,7 @@ table.t tr.hl td{background:#FFFBF2}
       <button data-v="buildings"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="1.5" width="10" height="13" rx="1"/><path d="M6 4.5h1M9 4.5h1M6 7.5h1M9 7.5h1M6 10.5h1M9 10.5h1"/></svg>Buildings</button>
       <button data-v="schedule"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg>Schedule</button>
       <button data-v="tech"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="1.5" width="8" height="13" rx="1.6"/><path d="M7 12.5h2"/></svg>Technician app</button>
+      <button data-v="repair"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.5 2.5a3 3 0 0 0-3.9 3.9L2.5 10.5l3 3 4.1-4.1a3 3 0 0 0 3.9-3.9l-2 2-2-.5-.5-2z"/></svg>Repair job, start to finish</button>
       <button data-v="invoices"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 1.5h9v13l-2-1.3-2.5 1.3-2.5-1.3-2 1.3z"/><path d="M6 5h4M6 8h4"/></svg>Invoices</button>
       <button data-v="reports"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14h12M4 11V7M8 11V3M12 11V6"/></svg>Reports</button>
     </nav>
@@ -454,9 +474,19 @@ table.t tr.hl td{background:#FFFBF2}
       </div>
     </section>
 
+
+    <!-- REPAIR -->
+    <section class="view" data-view="repair" hidden>
+      <div class="hdr"><div><h2>A repair job, start to finish</h2><p>One service call from the first message to the paid invoice. Click each step, or use Next.</p></div><div style="display:flex;gap:8px"><button class="btn" id="rReset">Start over</button><button class="btn acc" id="rNext">Next step →</button></div></div>
+      <div class="rp">
+        <div class="card"><ol class="rsteps" id="rSteps"></ol></div>
+        <div class="card rstage" id="rStage"></div>
+        <div class="card"><div style="padding:14px 14px 0;font-weight:700;font-size:13.5px">What the system did</div><div class="rlog" id="rLog"></div></div>
+      </div>
+    </section>
     <!-- INVOICES -->
     <section class="view" data-view="invoices" hidden>
-      <div class="hdr"><div><h2>Invoices and payments</h2><p>Deposits are taken when an owner accepts a quote. Balances are invoiced when the job closes. Reminders go out on their own and stop when paid. Synced to QuickBooks.</p></div></div>
+      <div class="hdr"><div><h2>Invoices and payments</h2><p>Deposits are taken when an owner accepts a quote. Balances are invoiced when the job closes. Reminders go out on their own and stop when paid. Card payments go straight to GTS's bank account. Synced to QuickBooks.</p></div></div>
       <div class="kpis" id="ikpis"></div>
       <div class="card" style="overflow-x:auto"><table class="t" id="itable"></table></div>
     </section>
@@ -587,7 +617,7 @@ let CONV=[
 ];
 
 /* ---------------- navigation ---------------- */
-const TITLES={workflow:'How it works',form:'Website form',inbox:'Inbox',pipeline:'Pipeline',buildings:'Buildings',schedule:'Schedule',tech:'Technician app',invoices:'Invoices',reports:'Reports'};
+const TITLES={workflow:'How it works',form:'Website form',inbox:'Inbox',pipeline:'Pipeline',buildings:'Buildings',schedule:'Schedule',tech:'Technician app',invoices:'Invoices',repair:'Repair job',reports:'Reports'};
 function go(v){
   let sub=null;if(v.includes(':'))[v,sub]=v.split(':');
   $$('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
@@ -595,6 +625,7 @@ function go(v){
   $('#title').textContent=TITLES[v];$('#side').classList.remove('on');
   if(v==='pipeline'){pmode=sub||pmode;renderBoard()}
   if(v==='buildings')renderBuilding();
+  if(v==='repair')rDraw();
   window.scrollTo({top:0});
 }
 $$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
@@ -749,8 +780,64 @@ const INV=[['INV-2291','B. Ortiz','Harbour Point · 3301','Fan coil replacement'
 function renderInv(){
   const paid=INV.filter(i=>i[5]==='Paid').reduce((a,i)=>a+i[4],0),out=INV.filter(i=>i[5]!=='Paid').reduce((a,i)=>a+i[4],0);
   $('#ikpis').innerHTML=[['Paid this month',money(paid),'card, e-Transfer, EFT'],['Outstanding',money(out),'3 invoices'],['Overdue',money(18400),'1 invoice · reminders running'],['Deposits collected',money(1230),'on accepted quotes'],['Avg. days to pay','6','sample']].map(k=>`<div class="card kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
-  $('#itable').innerHTML=`<tr><th>Invoice</th><th>Billed to</th><th>Building · suite</th><th>For</th><th style="text-align:right">Amount</th><th>Status</th><th>Follow-up</th></tr>`+INV.map(i=>`<tr class="${i[5].startsWith('Overdue')?'hl':''}"><td class="mono">${i[0]}</td><td>${i[1]}</td><td>${i[2]}</td><td>${i[3]}</td><td class="mono" style="text-align:right">${money(i[4])}</td><td><span class="pill ${i[6]}">${i[5]}</span></td><td style="color:var(--muted)">${i[7]}</td></tr>`).join('');
+  $('#itable').innerHTML=`<tr><th>Invoice</th><th>Billed to</th><th>Building · suite</th><th>For</th><th style="text-align:right">Amount</th><th>Status</th><th>Follow-up</th></tr>`+INV.map(i=>`<tr class="${i[5].startsWith('Overdue')?'hl':''}"><td class="mono">${i[0]}</td><td>${i[1]}</td><td>${i[2]}</td><td>${i[3]}</td><td class="mono" style="text-align:right">${money(i[4])}</td><td><span class="pill ${i[6]}">${i[5]}</span></td><td style="color:var(--muted)">${i[7]}${i[5]!=='Paid'?` <button class="btn" style="padding:3px 9px;font-size:12px;margin-left:6px" onclick="openPay('${i[0]}','${i[1]} · ${i[2]}',${i[4]},false)">Open pay link</button>`:''}</td></tr>`).join('');
 }
+
+/* ---------------- repair job flow ---------------- */
+const RS=[
+['Request comes in','Text, call, email or website'],
+['Job created and scheduled','Tied to the building and suite'],
+['Technician on site','Checklist and photos on the phone'],
+['Extra work found','Quote sent, approved, deposit paid'],
+['Work completed','Invoice sent with a pay link'],
+['Owner pays by card','Secure payment page'],
+['Paid and in the books','Receipt, QuickBooks, review request']];
+const RLOG=[
+['Message saved to the inbox','Contact matched: R. Thompson, Lakeshore II · 1504'],
+['Job J-4418 created','Booked Tue 9 to 11 · Marco (Tech) · reminder scheduled'],
+['Checklist completed on site','4 photos attached to suite 1504'],
+['Quote Q-1187 sent','Owner approved · $162 deposit paid by card'],
+['Invoice INV-2296 sent','Balance $571.37 · pay link by text and email'],
+['Payment received','Visa ending 4242 · funds to GTS bank account'],
+['Synced to QuickBooks','Invoice and payment · receipt sent · review request queued']];
+let rStep=0,rPaid=false;
+function rStageHTML(i){
+ const I=(n)=>LI+n+'.jpg';
+ if(i===0)return `<h3>A request comes in</h3><p class="sub">Monday 7:42 pm · after hours · by text</p><div class="bub in">Hi, the heating in my unit at Lakeshore II, suite 1504, is making a rattling noise and it's not warm. Can someone come this week?</div><div class="bub out">Hi Rachel, thanks for reaching GTS Services. We can come Tuesday between 9 and 11 am. Reply YES to book.</div><div class="bub in">YES</div><div class="bub out">Booked. You'll get a reminder tomorrow morning.</div><p class="sub" style="margin-top:12px">Replied automatically in 40 seconds. No one had to be at the office.</p>`;
+ if(i===1)return `<h3>Job created and scheduled</h3><p class="sub">Created automatically from the conversation</p><div class="rrow"><span>Job</span><b>J-4418 · Fan coil not heating</b></div><div class="rrow"><span>Customer</span><b>Rachel Thompson · owner</b></div><div class="rrow"><span>Building · suite</span><b>Lakeshore II · 1504</b></div><div class="rrow"><span>Booked</span><b>Tue, 9:00 to 11:00 am</b></div><div class="rrow"><span>Technician</span><b>Marco</b></div><div class="rrow"><span>Service call</span><b>$189.00</b></div><div class="rrow"><span>Reminders</span><b>Text Mon 6 pm · Tue 8 am</b></div><p class="sub" style="margin-top:12px">It appears on the Schedule and on Marco's phone.</p>`;
+ if(i===2)return `<h3>Technician on site</h3><p class="sub">Marco's phone · Tue 9:18 am</p><div class="chk"><span>✓</span>Filter checked and replaced</div><div class="chk"><span>✓</span>Coil inspected</div><div class="chk"><span>✓</span>Drain line flushed</div><div class="chk x"><span>!</span><b>Blower motor bearing worn: needs replacement</b></div><div class="phs"><img src="${I('motor')}" alt="Worn blower motor"><img src="${I('coil')}" alt="Coil"><img src="${I('closet')}" alt="Fan coil closet"></div><p class="sub">Photos and notes save to suite 1504's history automatically.</p>`;
+ if(i===3)return `<h3>Extra work found: quote approved</h3><p class="sub">Sent to the owner from the technician's phone, on the spot</p><div class="rrow"><span>Quote</span><b>Q-1187 · Replace blower motor</b></div><div class="rrow"><span>Parts and labour</span><b>$460.00</b></div><div class="rrow"><span>Service call</span><b>$189.00</b></div><div class="rrow"><span>HST 13%</span><b>$84.37</b></div><div class="rrow"><span>Total</span><b>$733.37</b></div><div class="rrow"><span>Deposit paid</span><b style="color:var(--green)">$162.00 · card</b></div><div class="bub out" style="margin-top:12px">Rachel approved the quote and paid the deposit online at 9:31 am. Marco installs the motor from the van stock.</div>`;
+ if(i===4)return `<h3>Work completed: invoice sent</h3><p class="sub">Created from the job, sent automatically when Marco closes it</p><div class="rrow"><span>Invoice</span><b>INV-2296</b></div><div class="rrow"><span>Total</span><b>$733.37</b></div><div class="rrow"><span>Deposit received</span><b>−$162.00</b></div><div class="rrow"><span>Balance due</span><b>$571.37</b></div><div class="bub out" style="margin-top:12px">Hi Rachel, your heating is fixed. Your invoice for $571.37 is here: pay securely by card in one tap. Thank you for choosing GTS Services.</div><p class="sub">Unpaid? Friendly reminders go out after 3 and 7 days, and stop the moment it's paid.</p><button class="btn acc" style="width:auto;margin-top:10px" onclick="openPay('INV-2296','Rachel Thompson · Lakeshore II · 1504',571.37,true)">Open Rachel's pay link →</button>`;
+ if(i===5)return `<h3>Owner pays by card</h3><p class="sub">What Rachel sees when she taps the link</p><button class="btn acc" style="width:auto" onclick="openPay('INV-2296','Rachel Thompson · Lakeshore II · 1504',571.37,true)">${rPaid?'View receipt':'Open the payment page →'}</button><p class="sub" style="margin-top:14px">Card payments run through a processor set up in GTS's own name, so the money goes straight to your bank account. Processing fee about 2.9% + 30¢, no markup.</p>${rPaid?'<div class="bub out">Paid · Visa ending 4242 · Tue 10:52 am</div>':''}`;
+ return `<h3>Paid and in the books</h3><p class="sub">Nothing to enter twice</p><div class="rrow"><span>Invoice INV-2296</span><b style="color:var(--green)">Paid in full</b></div><div class="rrow"><span>QuickBooks</span><b style="color:var(--green)">Invoice and payment synced ✓</b></div><div class="rrow"><span>Receipt</span><b>Emailed to Rachel</b></div><div class="rrow"><span>Suite 1504 history</span><b>Job, photos, quote, invoice</b></div><div class="rrow"><span>Review request</span><b>Text sent tomorrow 10 am</b></div><div class="rrow"><span>Next maintenance</span><b>Reminder set for next fall</b></div><p class="sub" style="margin-top:12px">Total office time for this job: about 2 minutes.</p>`;
+}
+function rDraw(){
+ $('#rSteps').innerHTML=RS.map((s,i)=>`<li class="${i<rStep?'done':''} ${i===rStep?'on':''}" data-rs="${i}"><span class="n">${i<rStep?'✓':i+1}</span><div><b>${s[0]}</b>${s[1]}</div></li>`).join('');
+ $('#rStage').innerHTML=rStageHTML(rStep);
+ $('#rLog').innerHTML=RLOG.slice(0,rStep+1).map(l=>`<div><i>✓</i><span><b>${l[0]}</b><br><span style="color:var(--muted)">${l[1]}</span></span></div>`).join('');
+ $('#rNext').textContent=rStep>=RS.length-1?'Done ✓':'Next step →';
+ $$('#rSteps li').forEach(li=>li.onclick=()=>{rStep=+li.dataset.rs;rDraw()});
+}
+$('#rNext').onclick=()=>{if(rStep===5&&!rPaid){openPay('INV-2296','Rachel Thompson · Lakeshore II · 1504',571.37,true);return}if(rStep<RS.length-1){rStep++;rDraw()}};
+$('#rReset').onclick=()=>{rStep=0;rPaid=false;rDraw()};
+
+/* ---------------- pay page (demo) ---------------- */
+let payCtx=null;
+function openPay(no,who,amt,isRepair){
+ payCtx={no,who,amt,isRepair};
+ const done=(isRepair&&rPaid)||(INV.find(i=>i[0]===no)||[])[5]==='Paid';
+ $('#payIn').innerHTML=done?payDone(no,amt):`<div class="payh"><b>GTS Services</b><div>Invoice ${no} · ${who}</div></div><div class="pb"><div style="font-size:12px;color:var(--muted)">Amount due</div><div class="amt">$${amt.toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2})}</div><div class="fld"><small>Card (demo)</small>Visa •••• 4242 · 12/28</div><div class="fld"><small>Name on card</small>${who.split(' · ')[0]}</div><button class="btn acc" id="payGo">Pay $${amt.toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2})}</button><div class="note">Demo only: no real card is charged. Payments are secured by GTS's payment processor.</div></div>`;
+ $('#payBox').classList.add('on');
+ const g=$('#payGo');if(g)g.onclick=()=>{g.textContent='Processing…';g.disabled=true;setTimeout(()=>{markPaid();$('#payIn').innerHTML=payDone(no,amt)},1200)};
+}
+function payDone(no,amt){return `<div class="okk"><div class="c">✓</div><b style="font-size:17px">Payment received</b><p style="color:var(--muted);font-size:13px;margin:6px 0 0">$${amt.toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2})} · ${no} · Visa ending 4242<br>Receipt emailed · synced to QuickBooks</p><button class="btn pri" style="margin-top:14px" onclick="closePay()">Done</button></div>`}
+function markPaid(){
+ const c=payCtx;if(c.isRepair){rPaid=true;if(!INV.find(i=>i[0]==='INV-2296'))INV.unshift(['INV-2296','R. Thompson','Lakeshore II · 1504','Blower motor replacement',733.37,'Paid','p-green','Paid by card · synced to QuickBooks ✓'])}
+ else{const r=INV.find(i=>i[0]===c.no);if(r){r[5]='Paid';r[6]='p-green';r[7]='Paid by card just now · synced to QuickBooks ✓'}}
+ renderInv();toast('Payment received · synced to QuickBooks');
+}
+function closePay(){$('#payBox').classList.remove('on');if(payCtx&&payCtx.isRepair&&rStep===5&&rPaid){rStep=6}if($('[data-view="repair"]').hidden===false)rDraw()}
+window.openPay=openPay;window.closePay=closePay;
 renderInv();
 
 /* ---------------- reports ---------------- */
@@ -785,5 +872,6 @@ $$('img[data-img]').forEach(i=>i.src=IMG[i.dataset.img]);
 go('workflow');
 })();
 </script>
+<div class="paybox" id="payBox" onclick="if(event.target===this)closePay()"><div class="pay" id="payIn"></div></div>
 </body>
 </html>
